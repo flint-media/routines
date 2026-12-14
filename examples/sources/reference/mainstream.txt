@@ -1,0 +1,4 @@
+# Grands médias d'actualité : déjà suivis par ailleurs, jamais proposés comme sources.
+# Exemple : lignes inventées.
+quotidien.example.net
+chaine-info.example.com

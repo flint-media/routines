@@ -1,0 +1,6 @@
+# Les domaines jugés sains, le jeudi, parmi les candidats des domaines pourris, une ligne chacun :
+# domaine | ce qu'il est, en quelques mots | AAAA-MM-JJ (le jour du jugement).
+# rotten.py candidates --skip les écarte six mois, puis ils reviennent être jugés.
+# Exemple : lignes inventées.
+presse-regionale.example.net | quotidien régional, articles signés et datés | 2026-11-17
+revues-ouvertes.example.org | éditeur de revues scientifiques en accès ouvert | 2026-11-17

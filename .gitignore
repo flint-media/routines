@@ -1,0 +1,17 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+
+# Secrets : une clé va dans les secrets réseau de l'environnement cloud, jamais dans le dépôt
+.env
+.env.*
+*.key
+
+# Éditeurs et systèmes
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp

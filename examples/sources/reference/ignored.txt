@@ -1,0 +1,4 @@
+# Plateformes, boutiques, raccourcisseurs : ce ne sont pas des producteurs, jamais proposés.
+# Exemple : lignes inventées.
+forge.example.org
+boutique.example.com

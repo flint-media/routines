@@ -1,0 +1,980 @@
+<script>document.documentElement.lang='fr';document.documentElement.dataset.palette='ardoise'</script>
+<title>Morning routine</title>
+<script type="text/plain" id="base-css">:root{
+  --bg:#ffffff;--surface:#f5f3ee;--fg:#16181d;--muted:#6b707b;--faint:#9a9ea7;--line:#e6e3db;
+  --accent:#3346c9;--accent-soft:#eceefb;
+  --ok:#2f6b4e;--ok-soft:#e8f1ec;--warn:#8a5a0b;--warn-soft:#fbf2de;--alert:#a12a1d;--alert-soft:#fcebe7;
+  --s1:#3346c9;--s2:#2b8a78;--s3:#c47a12;--s4:#7c4ddb;
+  --f-display:"Space Grotesk",system-ui,sans-serif;--f-body:"IBM Plex Sans",system-ui,sans-serif;--f-mono:"IBM Plex Mono",ui-monospace,monospace;
+  color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#1f2126;--surface:#1a1c20;--fg:#ecedf0;--muted:#9a9fab;--faint:#6d727d;--line:#2f3138;
+  --accent:#9aa8ff;--accent-soft:#252a45;
+  --ok:#93d1b1;--ok-soft:#1b2a23;--warn:#f2c876;--warn-soft:#33291a;--alert:#ff9d91;--alert-soft:#3a1f1c;
+  --s1:#9aa8ff;--s2:#6fd3bf;--s3:#e9b04f;--s4:#c2a8ff;color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#1f2126;--surface:#1a1c20;--fg:#ecedf0;--muted:#9a9fab;--faint:#6d727d;--line:#2f3138;
+  --accent:#9aa8ff;--accent-soft:#252a45;
+  --ok:#93d1b1;--ok-soft:#1b2a23;--warn:#f2c876;--warn-soft:#33291a;--alert:#ff9d91;--alert-soft:#3a1f1c;
+  --s1:#9aa8ff;--s2:#6fd3bf;--s3:#e9b04f;--s4:#c2a8ff;color-scheme:dark}
+:root[data-palette="ardoise"]{
+  --bg:#ffffff;--surface:#eef1f5;--fg:#0f1726;--muted:#64708a;--faint:#98a1b3;--line:#e3e7ee;
+  --accent:#4c62f0;--accent-soft:#eceffe;--ok:#1f7a61;--ok-soft:#e3f6ef;--warn:#9a6100;--warn-soft:#fff3dc;--alert:#c4262e;--alert-soft:#fdecec;
+  --s1:#4c62f0;--s2:#13a383;--s3:#e08e0b;--s4:#8b5cf6;color-scheme:light}
+@media (prefers-color-scheme:dark){:root[data-palette="ardoise"]:not([data-theme="light"]){
+  --bg:#171c26;--surface:#141922;--fg:#e9edf4;--muted:#8b94a7;--faint:#5f687a;--line:#2a3240;
+  --accent:#8b9bff;--accent-soft:#232a48;--ok:#8fe3c8;--ok-soft:#14302a;--warn:#ffd28a;--warn-soft:#362a14;--alert:#ff9b9b;--alert-soft:#3a1d22;
+  --s1:#8b9bff;--s2:#4cc9a4;--s3:#f5b544;--s4:#c4a8ff;color-scheme:dark}}
+:root[data-palette="ardoise"][data-theme="dark"]{
+  --bg:#171c26;--surface:#141922;--fg:#e9edf4;--muted:#8b94a7;--faint:#5f687a;--line:#2a3240;
+  --accent:#8b9bff;--accent-soft:#232a48;--ok:#8fe3c8;--ok-soft:#14302a;--warn:#ffd28a;--warn-soft:#362a14;--alert:#ff9b9b;--alert-soft:#3a1d22;
+  --s1:#8b9bff;--s2:#4cc9a4;--s3:#f5b544;--s4:#c4a8ff;color-scheme:dark}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.55 var(--f-body)}
+body{padding:20px 16px 32px;max-width:760px;margin:0 auto}
+h1,h2,h3{font-family:var(--f-display);line-height:1.2;margin:0}
+h1{font-size:26px;letter-spacing:-.01em}h2{font-size:19px;margin-top:28px}h3{font-size:15px}
+p{margin:8px 0}
+svg{display:block;max-width:100%;height:auto}
+table{border-collapse:collapse;width:100%;margin-top:10px;font-size:14px}
+th{text-align:left;font-weight:600;font-size:11px;color:var(--faint);text-transform:uppercase;letter-spacing:.07em;padding:6px 8px;border-bottom:1px solid var(--line)}
+td{padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+code{font:13px var(--f-mono);background:var(--surface);border-radius:4px;padding:1px 5px;overflow-wrap:anywhere}
+a{color:var(--accent);text-underline-offset:2px;overflow-wrap:anywhere}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Space+Grotesk:wght@500;600&display=swap" rel="stylesheet">
+<style>
+/* Papier chaud, encre profonde ; trois niveaux qui se distinguent sans crier. */
+:root{
+  --paper:#fbfaf6;--side:#f2f0ea;--raised:#ffffff;--sunk:#f5f3ee;
+  --ink:#16181d;--ink-2:#3d414b;--muted:#6b707b;--faint:#9a9ea7;--rule:#e6e3db;--rule-2:#d8d4ca;
+  --accent:#3346c9;
+  --alert:#c23a2b;--alert-ink:#a12a1d;--alert-wash:#fcebe7;
+  --warn:#d39321;--warn-ink:#8a5a0b;--warn-wash:#fbf2de;
+  --ok:#8fb3a0;--ok-ink:#2f6b4e;--ok-wash:#e8f1ec;
+  --none:#e9e6df;
+  --shadow:0 1px 2px rgba(22,24,29,.05),0 4px 14px rgba(22,24,29,.05);
+  --f-display:"Space Grotesk",system-ui,sans-serif;--f-body:"IBM Plex Sans",system-ui,sans-serif;--f-mono:"IBM Plex Mono",ui-monospace,monospace;
+  color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --paper:#16171b;--side:#111215;--raised:#1f2126;--sunk:#1a1c20;
+  --ink:#ecedf0;--ink-2:#c9ccd3;--muted:#9a9fab;--faint:#6d727d;--rule:#2a2c32;--rule-2:#363941;
+  --accent:#9aa8ff;
+  --alert:#f06a5b;--alert-ink:#ff9d91;--alert-wash:#3a1f1c;
+  --warn:#e2a53b;--warn-ink:#f2c876;--warn-wash:#33291a;
+  --ok:#5f8a74;--ok-ink:#93d1b1;--ok-wash:#1b2a23;
+  --none:#26282e;
+  --shadow:0 1px 2px rgba(0,0,0,.3),0 6px 18px rgba(0,0,0,.25);
+  color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:#16171b;--side:#111215;--raised:#1f2126;--sunk:#1a1c20;
+  --ink:#ecedf0;--ink-2:#c9ccd3;--muted:#9a9fab;--faint:#6d727d;--rule:#2a2c32;--rule-2:#363941;
+  --accent:#9aa8ff;--alert:#f06a5b;--alert-ink:#ff9d91;--alert-wash:#3a1f1c;
+  --warn:#e2a53b;--warn-ink:#f2c876;--warn-wash:#33291a;--ok:#5f8a74;--ok-ink:#93d1b1;--ok-wash:#1b2a23;
+  --none:#26282e;--shadow:0 1px 2px rgba(0,0,0,.3),0 6px 18px rgba(0,0,0,.25);color-scheme:dark}
+
+/* La colonne des routines a ses propres jetons : Ardoise la passe à l'encre. */
+:root{--s-fg:var(--ink);--s-fg-2:var(--ink-2);--s-muted:var(--muted);--s-faint:var(--faint);--s-hover:color-mix(in srgb,var(--raised) 55%,transparent);
+  --s-sel:var(--raised);--s-shadow:var(--shadow);--s-rule:var(--rule);--s-none:var(--none);--s-ring:var(--rule-2);--ok-dot:.55;--s-col:color-mix(in srgb,var(--ink) 7%,transparent)}
+/* Ardoise : gris froids bleutés, colonne d'encre, niveaux corail, safran, menthe. */
+:root[data-palette="ardoise"]{
+  --paper:#f6f7f9;--raised:#ffffff;--sunk:#eef1f5;--ink:#0f1726;--ink-2:#344055;--muted:#64708a;--faint:#98a1b3;--rule:#e3e7ee;--rule-2:#cfd6e1;
+  --accent:#4c62f0;--alert:#e5484d;--alert-ink:#c4262e;--alert-wash:#fdecec;--warn:#f0a020;--warn-ink:#9a6100;--warn-wash:#fff3dc;
+  --ok:#3fb594;--ok-ink:#1f7a61;--ok-wash:#e3f6ef;--none:#e6e9ef;--shadow:0 1px 2px rgba(15,23,38,.06),0 6px 18px rgba(15,23,38,.06);
+  --side:#141a26;--s-fg:#eef1f6;--s-fg-2:#c3cad6;--s-muted:#8b94a7;--s-faint:#5f687a;--s-hover:rgba(255,255,255,.05);--s-sel:rgba(255,255,255,.09);--s-col:rgba(255,255,255,.075);
+  --s-shadow:none;--s-rule:#232b3a;--s-none:#252d3c;--s-ring:#4a5468;--ok-dot:.75;color-scheme:light}
+@media (prefers-color-scheme:dark){:root[data-palette="ardoise"]:not([data-theme="light"]){
+  --paper:#11151d;--raised:#171c26;--sunk:#141922;--ink:#e9edf4;--ink-2:#c3cad6;--muted:#8b94a7;--faint:#5f687a;--rule:#232a37;--rule-2:#2f3747;
+  --accent:#8b9bff;--alert:#ff6b6b;--alert-ink:#ff9b9b;--alert-wash:#3a1d22;--warn:#f5b544;--warn-ink:#ffd28a;--warn-wash:#362a14;
+  --ok:#4cc9a4;--ok-ink:#8fe3c8;--ok-wash:#14302a;--none:#222937;--shadow:0 1px 2px rgba(0,0,0,.35),0 8px 22px rgba(0,0,0,.3);
+  --side:#0b0e14;--s-rule:#1a202b;--s-none:#1c2230;--s-ring:#3d4659;color-scheme:dark}}
+:root[data-palette="ardoise"][data-theme="dark"]{
+  --paper:#11151d;--raised:#171c26;--sunk:#141922;--ink:#e9edf4;--ink-2:#c3cad6;--muted:#8b94a7;--faint:#5f687a;--rule:#232a37;--rule-2:#2f3747;
+  --accent:#8b9bff;--alert:#ff6b6b;--alert-ink:#ff9b9b;--alert-wash:#3a1d22;--warn:#f5b544;--warn-ink:#ffd28a;--warn-wash:#362a14;
+  --ok:#4cc9a4;--ok-ink:#8fe3c8;--ok-wash:#14302a;--none:#222937;--shadow:0 1px 2px rgba(0,0,0,.35),0 8px 22px rgba(0,0,0,.3);
+  --side:#0b0e14;--s-rule:#1a202b;--s-none:#1c2230;--s-ring:#3d4659;color-scheme:dark}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--paper);color:var(--ink);font:15px/1.5 var(--f-body);-webkit-font-smoothing:antialiased}
+*{scrollbar-width:thin;scrollbar-color:var(--rule-2) transparent}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-align:left}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:6px}
+/* Deux colonnes : à gauche la semaine et ce qui attend, d'un seul tenant ; à droite le message, à sa taille de lecture. */
+.app{--side-w:440px;--z:1.1;--hang:24px;--gut:calc(var(--hang)*var(--z) + 18px);--ease:cubic-bezier(.22,.8,.24,1);
+  display:grid;grid-template-columns:var(--side-w) minmax(0,1fr);height:100vh}
+.app.boot,.app.boot *{transition:none!important;animation:none!important}
+:root{--g-read:var(--accent)}
+
+/* Les niveaux, partout la même grammaire : un point, une étiquette, un lavis. */
+.alert,.urgent{--lv:var(--alert);--lv-ink:var(--alert-ink);--lv-wash:var(--alert-wash)}
+.warning,.act{--lv:var(--warn);--lv-ink:var(--warn-ink);--lv-wash:var(--warn-wash)}
+.failed{--lv:var(--alert);--lv-ink:var(--alert-ink);--lv-wash:var(--alert-wash)}
+.ok{--lv:var(--ok);--lv-ink:var(--ok-ink);--lv-wash:var(--ok-wash)}
+/* À lire : ni vert ni alarme, la couleur de l'encre. */
+.toread{--lv:var(--accent);--lv-ink:var(--accent);--lv-wash:var(--sunk)}
+/* Colonne 1 : la grille matins × routines, l'instrument. Le level se dit par la forme avant la couleur :
+   un point (à lire), une ligne tenue (à faire), un point cerclé (urgent), un soupir (rien de neuf),
+   une césure (arrêtée). Une routine est une portée, un matin une mesure. */
+.side{--cw:36px;--rh:clamp(34px,4.3vh,40px);--g-read:#8b9bff;--col:rgba(255,255,255,.085);--col-x:rgba(255,255,255,.035);--hov:rgba(255,255,255,.05);
+  display:flex;flex-direction:column;min-height:0;background:var(--side);color:var(--s-fg)}
+.week{flex:none;padding:20px 18px 18px}
+.kick{font:600 10px/1 var(--f-body);letter-spacing:.1em;text-transform:uppercase;color:var(--s-muted)}
+.wkhead{display:flex;justify-content:space-between;align-items:baseline;margin:0 0 12px}
+.wkhead span:last-child{color:var(--s-faint);letter-spacing:.06em}
+.wkhead .keptb{margin-left:auto;margin-right:14px;display:inline-flex;align-items:center;gap:5px;font:inherit;letter-spacing:inherit;text-transform:inherit;color:var(--s-fg-2);border-radius:6px;padding:3px 6px;margin-block:-3px}
+.wkhead .keptb svg{width:12px;height:12px}.wkhead .keptb b{font:500 10.5px var(--f-mono);color:var(--s-muted)}
+.wkhead .keptb:hover{background:var(--s-hover);color:var(--s-fg)}
+.wkhead>*{white-space:nowrap}
+.wknav{display:inline-flex;align-items:baseline;gap:1px}
+.wknav button{font:inherit;letter-spacing:inherit;color:var(--s-fg-2);border-radius:6px;padding:3px 6px;margin-block:-3px;line-height:1}
+.wknav button:hover:not(:disabled){background:var(--s-hover);color:var(--s-fg)}
+.wknav button:disabled{opacity:.3}
+.wkhead .keptb.on{background:var(--s-fg);color:var(--side)}.wkhead .keptb.on b{color:var(--side)}
+.rep .txt .kd{font-size:12.5px;color:var(--s-muted);margin-right:.5em;white-space:nowrap}
+.rep[aria-selected="true"] .txt .kd{color:var(--muted)}
+.del.arm{color:var(--alert-ink);background:var(--alert-wash)}
+.del.pinned{color:var(--ink);font-weight:500}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) repeat(7,var(--cw))}
+.grid button,.grid .cell{font:inherit}
+.hd{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;height:50px;border-radius:8px 8px 0 0;color:var(--s-muted);transition:background .12s,color .12s}
+.hd i{font:500 9.5px/1 var(--f-mono);font-style:normal;letter-spacing:.04em;text-transform:uppercase}
+.hd b{position:relative;font:500 14px/1 var(--f-mono);letter-spacing:-.04em;color:var(--s-fg-2)}
+.hd.today b::after{content:"";position:absolute;left:50%;bottom:-6px;width:10px;height:2px;margin-left:-5px;border-radius:1px;background:var(--g-read)}
+.hd.x{background:var(--col-x)}
+.hd.hv{color:var(--s-fg)}.hd.hv b,.hd.hv i{color:var(--s-fg)}
+.hd.on{background:var(--s-fg);color:var(--side)}
+.hd.on i,.hd.on b{color:var(--side)}
+.hd.on.today b::after{background:var(--side)}
+.nm{position:relative;display:flex;align-items:center;min-width:0;height:var(--rh);padding:0 8px 0 12px;border-radius:8px 0 0 8px;font-size:14px;color:var(--s-fg-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:background .12s,color .12s}
+.nm::before{content:"";position:absolute;left:0;top:9px;bottom:9px;width:3px;border-radius:0 3px 3px 0;background:var(--g-read);opacity:0;transition:opacity .12s}
+.nm.x{background:var(--col-x)}
+.nm.hv{color:var(--s-fg)}
+.nm.on{background:var(--col);color:var(--s-fg);font-weight:600}
+.nm.on::before{opacity:1}
+.cell{position:relative;display:flex;align-items:center;justify-content:center;height:var(--rh);border-radius:0;
+  --gap:0px;background-image:linear-gradient(90deg,var(--s-rule) 0 calc(50% - var(--gap)),transparent calc(50% - var(--gap)) calc(50% + var(--gap)),var(--s-rule) calc(50% + var(--gap)));
+  background-size:100% 1px;background-position:center;background-repeat:no-repeat}
+.cell.silent{--gap:9px}.cell.failed{--gap:13px}
+.cell::before,.cell::after{content:"";position:absolute;inset:0;pointer-events:none}
+.cell.cv{background-color:var(--col)}.cell.cx{background-color:var(--col-x)}
+.cell.rv::before{background:var(--col)}.cell.rx::before{background:var(--col-x)}
+.cell.hv::after{background:var(--hov)}
+.cell.re.rv::before,.cell.re.rx::before{border-radius:0 8px 8px 0}
+.cell.last{border-radius:0 0 8px 8px}
+button.cell{cursor:pointer}
+.cell.on{box-shadow:inset 0 0 0 1.75px var(--s-fg);border-radius:9px;z-index:1}
+.cell.on::before,.cell.on::after{border-radius:9px}
+.cell .mk{z-index:1;transition:transform .12s ease}
+button.cell:hover .mk:not(.m-act){transform:scale(1.18)}
+button.cell:hover .mk.m-act{transform:scaleY(1.35)}
+:where(.side) :focus-visible{outline:2px solid var(--g-read);outline-offset:-2px;border-radius:8px}
+
+/* Les marques : en em, pour servir aussi dans la légende, les cartes et l'en-tête du rapport. */
+.mk{position:relative;display:inline-block;flex:0 0 auto;width:1em;height:1em;font-size:16px;vertical-align:middle;color:color-mix(in srgb,var(--s-muted) 80%,transparent)}
+.mk::before,.mk::after{content:"";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%)}
+.mk.m-read::before{width:.5em;height:.5em;border-radius:50%;background:var(--g-read)}
+.mk.m-act{width:1.3em}
+.mk.m-act::before{width:100%;height:.3em;border-radius:.15em;background:var(--warn)}
+.mk.m-urgent::before{width:.62em;height:.62em;border-radius:50%;background:var(--alert)}
+.mk.m-urgent::after{width:1.1em;height:1.1em;border-radius:50%;border:.09em solid var(--alert)}
+.mk.m-failed::before,.mk.m-failed::after{width:.14em;height:1.05em;border-radius:.1em;background:var(--alert)}
+.mk.m-failed::before{left:calc(50% - .16em);transform:translate(-50%,-50%) rotate(24deg)}
+.mk.m-failed::after{left:calc(50% + .16em);transform:translate(-50%,-50%) rotate(24deg)}
+.mk.m-silent::before,.mk.m-silent::after{content:none}
+.mk.m-silent svg{position:absolute;left:50%;top:50%;width:.62em;height:1.12em;transform:translate(-50%,-50%);fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.cell .mk.m-act{position:absolute;left:var(--jl,5px);right:var(--jr,5px);top:50%;width:auto;height:0}
+.cell .mk.m-act::before{left:0;width:100%;height:5px;transform:translateY(-50%);border-radius:var(--rl,3px) var(--rr,3px) var(--rr,3px) var(--rl,3px)}
+.cell .mk.m-act.jl{--jl:1px;--rl:1px}.cell .mk.m-act.jr{--jr:1px;--rr:1px}
+
+/* La légende passe en pied de colonne : la grille l'apprend, l'infobulle la rappelle ; ici, les comptes de la semaine. */
+.key{display:grid;grid-template-columns:repeat(3,max-content);align-items:center;gap:4px 20px;margin-top:auto;padding:14px 18px 16px;border-top:1px solid var(--s-rule)}
+.key .kick{grid-column:1/-1;margin-bottom:4px}
+.ki{display:inline-flex;align-items:center;gap:6px;height:22px;font-size:12.5px;color:var(--s-fg-2);white-space:nowrap}
+.ki .mk{font-size:13px}
+.ki .kn{font:500 11.5px/1 var(--f-mono);color:var(--s-muted)}
+.ki.zero{opacity:.45}
+.ki.fail:not(.zero) .kn{color:var(--alert);font-weight:600}
+.ki.fail:not(.zero){color:var(--s-fg)}
+
+.tip{position:fixed;z-index:20;width:268px;padding:11px 13px 12px;border-radius:10px;background:var(--raised);color:var(--ink);box-shadow:0 1px 2px rgba(15,23,38,.1),0 10px 28px rgba(15,23,38,.22);pointer-events:none;opacity:0;transform:translateX(-4px);transition:opacity .1s,transform .1s}
+.tip.on{opacity:1;transform:none}
+.tip .th{display:flex;align-items:center;gap:9px;font-size:13px;color:var(--muted)}
+.tip .th b{color:var(--ink);font-weight:600;font-size:14px}
+.tip .tm{margin:3px 0 0 24px;font-size:12.5px;color:var(--muted)}
+.tip .tg{margin-top:8px;font-size:13.5px;line-height:1.45;color:var(--ink-2);display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.tip .tg.q{color:var(--muted)}
+.tip .mk{--g-read:var(--accent);color:var(--faint);font-size:15px}
+
+/* Sous la grille, ce qui attend : le matin ou la routine choisie, triée par level. Seule cette part défile. */
+.list{display:flex;flex-direction:column;flex:1 1 auto;min-height:0;overflow-y:auto;overflow-x:hidden;border-top:1px solid var(--s-rule);scrollbar-width:none}
+.lhead{padding:18px 18px 10px}
+.kicker{font:600 10.5px var(--f-body);letter-spacing:.09em;text-transform:uppercase;color:var(--s-muted);white-space:nowrap}
+.lhead h1{font:600 22px/1.2 var(--f-display);letter-spacing:-.015em;margin:5px 0 0;color:var(--s-fg)}
+.dayh{display:flex;align-items:flex-end;gap:10px}
+.step{display:inline-flex;gap:2px;margin-left:auto}
+.step button{width:30px;height:30px;border-radius:8px;color:var(--s-muted);font-size:17px;line-height:1;text-align:center}
+.step button:hover:not(:disabled){background:var(--s-hover);color:var(--s-fg)}
+.step button:disabled{opacity:.3;cursor:default}
+#items{padding:0 0 14px}
+/* Un sommaire : la routine en attaque, puis le début du gist sur deux lignes ; le message entier se lit à droite. */
+.rep{position:relative;display:grid;grid-template-columns:30px minmax(0,1fr);align-items:start;width:calc(100% - 20px);margin:0 10px;padding:9px 12px 10px 4px;border-radius:9px;transition:background .12s}
+.rep:hover{background:var(--s-hover)}
+.rep+.rep::before{content:"";position:absolute;left:34px;right:12px;top:0;height:1px;background:var(--s-rule)}
+.rep:hover::before,.rep:hover+.rep::before,.rep[aria-selected="true"]::before,.rep[aria-selected="true"]+.rep::before{opacity:0}
+/* Le message ouvert sort de la colonne comme un onglet : il rejoint la page qu'il ouvre, à droite. */
+.rep[aria-selected="true"]{width:calc(100% - 10px);margin-right:0;border-radius:9px 0 0 9px;background:var(--raised)}
+.rep[aria-selected="true"] .txt b{color:var(--ink)}
+.rep[aria-selected="true"] .txt{color:var(--ink-2)}
+.rep[aria-selected="true"] .slot .mk{--g-read:var(--accent)}
+.slot{display:inline-grid;place-items:center;width:26px;height:20px;flex:0 0 auto;margin-left:-5px}
+.slot .mk{font-size:15px;--g-read:var(--accent)}
+.side .slot .mk{--g-read:#8b9bff}
+.rep .slot{height:20px;margin:0}
+.rep .txt{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;font-size:14px;line-height:20px;color:color-mix(in srgb,var(--s-fg-2) 86%,var(--side));text-wrap:pretty}
+.rep .txt b{font-weight:600;color:var(--s-fg);margin-right:.45em}
+.empty-day{padding:8px 18px 18px;color:var(--s-muted);font-size:14px}
+
+/* Colonne 2 : le message. Une barre qui reste, le gist, puis le body à la mesure d'une lecture. */
+.read{position:relative;overflow-y:auto;overflow-x:hidden;scrollbar-gutter:stable;background:var(--raised);container:read/inline-size;
+  --measure:620px;--col:calc(100vw - var(--side-w));--art-w:min(calc(var(--measure)*var(--z)),calc(var(--col) - 2*var(--gut)))}
+.bar{position:sticky;top:0;z-index:3;display:grid;justify-content:center;background:color-mix(in srgb,var(--raised) 84%,transparent);
+  -webkit-backdrop-filter:saturate(1.5) blur(14px);backdrop-filter:saturate(1.5) blur(14px);border-bottom:1px solid transparent;transition:border-color .2s}
+.read.scrolled .bar{border-bottom-color:var(--rule)}
+.bar-in{width:var(--art-w);display:flex;align-items:center;gap:10px;height:62px}
+.back{display:none;width:32px;height:32px;margin-left:-9px;border-radius:8px;color:var(--muted)}
+.back svg{display:block;width:16px;height:16px;margin:auto}
+.back:hover{background:var(--sunk);color:var(--ink)}
+.who{display:flex;align-items:center;gap:6px;min-width:0;font-size:13.5px;color:var(--muted);white-space:nowrap}
+.who b{color:var(--ink);font-weight:600}
+.who .sep{color:var(--rule-2);margin:0 4px}
+.who .slot{margin-left:-6px}
+.who .date{overflow:hidden;text-overflow:ellipsis}
+.acts{margin-left:auto;display:flex;align-items:center;gap:4px;flex:0 0 auto}
+.del{display:inline-flex;align-items:center;gap:6px;border:1px solid transparent;border-radius:8px;padding:6px 9px;font-size:13px;font-weight:500;color:var(--muted);transition:background .12s,color .12s}
+.del:hover{color:var(--alert-ink);background:var(--alert-wash)}
+.del svg{width:14px;height:14px}
+.del.copy:hover{color:var(--ink);background:var(--sunk)}
+.fbb{display:none}.gh .fbb{display:inline-flex}
+.dayh .fbb{align-self:center;margin-left:auto}.dayh .fbb+.step{margin-left:0}
+.fbd{width:min(760px,calc(100vw - 32px));height:min(780px,calc(100vh - 48px));max-width:none;max-height:none;padding:0;border:1px solid var(--rule);border-radius:14px;background:var(--raised);color:var(--ink);box-shadow:var(--shadow)}
+.fbd[open]{display:grid;grid-template-rows:auto 1fr auto}
+.fbd::backdrop{background:rgba(11,13,18,.42)}
+.lb{width:100vw;height:100vh;max-width:none;max-height:none;margin:0;padding:48px 32px 32px;border:0;box-sizing:border-box;cursor:zoom-out}
+.lb::backdrop{background:rgba(11,13,18,.6)}.lb svg{display:block;width:100%;height:100%}
+.lb .lbx{position:absolute;top:10px;right:14px;width:34px;height:34px;border-radius:8px;font-size:22px;line-height:1;color:inherit;opacity:.7}.lb .lbx:hover{opacity:1;background:rgba(127,127,127,.15)}.lb .lbx:focus:not(:focus-visible){outline:none}
+@media (max-width:640px){.lb{padding:44px 8px 12px}}
+.fbd header{display:flex;align-items:flex-start;gap:12px;padding:20px 24px 14px;border-bottom:1px solid var(--rule)}
+.fbd h2{margin:0;font:600 20px/1.3 var(--f-display)}.fbd h2 span{color:var(--muted);font-weight:500}
+.fbd header p{margin:4px 0 0;color:var(--muted);font-size:13.5px}
+.fbd .x{margin-left:auto;border:0;background:none;color:var(--muted);font-size:24px;line-height:1;padding:2px 6px;border-radius:6px;cursor:pointer}
+.fbd .x:hover{background:var(--sunk);color:var(--ink)}
+.fbd textarea{display:block;width:100%;height:100%;resize:none;border:0;padding:18px 24px;background:var(--raised);color:var(--ink);font:15px/1.6 var(--f-body)}
+.fbd textarea:focus{outline:none}
+.fbd textarea:disabled{color:var(--muted)}
+.fbd footer{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:14px 24px 18px;border-top:1px solid var(--rule);background:var(--sunk)}
+.fbd .st{font-size:13px;color:var(--muted);min-width:0;flex:1 1 240px}
+.fbd .st.err{color:var(--alert-ink)}.fbd .st a{color:var(--accent)}
+.fbd .st button{font:inherit;color:var(--accent);background:none;border:0;padding:0;text-decoration:underline;cursor:pointer}
+.fbd .hist{font-size:13px;color:var(--muted)}
+.fbd .save{border:0;border-radius:9px;padding:10px 18px;background:var(--accent);color:var(--raised);font:600 14px var(--f-body);cursor:pointer}
+.fbd .save:disabled{opacity:.45;cursor:default}
+@media (max-width:640px){.fbd{width:100vw;height:92vh;margin:auto 0 0;border-radius:16px 16px 0 0;border-width:1px 0 0}
+  .fbd header,.fbd textarea,.fbd footer{padding-left:18px;padding-right:18px}.fbd .st{flex-basis:100%}.fbd .st:empty{display:none}.fbd .hist{margin-left:auto}.fbd footer{padding-bottom:calc(16px + env(safe-area-inset-bottom))}}
+.stage{display:grid;justify-content:center;padding:0 0 120px}
+.art{width:var(--art-w);min-width:0}
+.art.arrive{animation:arrive .3s var(--ease)}
+@keyframes arrive{from{opacity:0;transform:translateY(5px)}}
+.zoomed{zoom:var(--z)}
+.dl{display:none;margin:0 0 10px;font-size:13.5px;color:var(--muted)}
+@container read (max-width:760px){.acts .ico span{display:none}}
+@container read (max-width:620px){.who .sep,.who .date{display:none}.dl{display:block}}
+/* Le gist : la première phrase du message, dans la police du texte qu'elle commence ; le level se dit d'un mot au-dessus. */
+.lede{margin:8px 0 0}
+.lede .meta{display:flex;align-items:baseline;gap:9px;white-space:nowrap}
+.lede .lv{font:600 10.5px/1.3 var(--f-body);letter-spacing:.1em;text-transform:uppercase;color:var(--lv-ink)}
+.lede .dl{margin:0;font-size:13px;overflow:hidden;text-overflow:ellipsis}
+.lede .dl::before{content:"·";margin-right:9px;color:var(--rule-2)}
+.lede p{margin:9px 0 0;font:500 19px/1.5 var(--f-body);letter-spacing:-.008em;color:var(--ink);text-wrap:pretty}
+.lede.hang p{text-indent:-.5em}
+.frame{margin-top:18px}
+.frame iframe{display:block;width:calc(100% + 16px);margin:0 -8px;border:0;height:0;opacity:0;transition:opacity .24s}
+.frame iframe.ready{opacity:1}
+.frame{position:relative}
+.frame iframe.play{position:absolute;margin:0;opacity:1;border:0;border-radius:10px;background:transparent}
+.blank{display:grid;place-items:center;height:100%;color:var(--faint)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(16px);opacity:0;transition:.18s;background:var(--ink);color:var(--paper);padding:9px 15px;border-radius:10px;font-size:14px;pointer-events:none;z-index:6}
+.toast.on{opacity:1;transform:translateX(-50%)}
+
+@media (min-width:1700px){.app{--side-w:468px;--z:1.2}}
+@media (max-width:1180px){.app{--side-w:384px;--z:1;--hang:14px}.side{--cw:31px}.week{padding:20px 14px 16px}}
+/* Téléphone : le matin d'abord, les routines ensuite ; le message en plein écran. */
+@media (max-width:860px){
+  .app,.app.reading{--z:1;--gut:18px;--hang:12px;display:flex;flex-direction:column;height:auto;min-height:100%}
+  .side{--cw:clamp(30px,calc((100vw - 32px - 92px)/7),48px);--rh:40px;border-right:0;min-height:100vh}
+  .week{padding:16px 16px 14px}
+  .list{overflow:visible;flex:1 0 auto}
+  .key{padding:14px 16px 72px}
+  .nm{padding:0 4px 0 8px}
+  .lhead{padding:18px 16px 10px}
+  .rep{width:calc(100% - 12px);margin:0 6px}
+  .rep[aria-selected="true"]{width:calc(100% - 12px);margin:0 6px;border-radius:9px;background:none}
+  .rep[aria-selected="true"]::before{opacity:1}
+  .rep[aria-selected="true"] .txt b{color:var(--s-fg)}.rep[aria-selected="true"] .txt{color:color-mix(in srgb,var(--s-fg-2) 86%,var(--side))}.rep[aria-selected="true"] .slot .mk{--g-read:#8b9bff}
+  .read{display:none;overflow:visible}
+  .app.reading .side{display:none}
+  .app.reading .read{display:block;min-height:100vh}
+  .bar{display:block}
+  .bar-in{width:auto;height:54px;padding:0 var(--gut);gap:6px}
+  .stage{display:block;padding:0 var(--gut) 96px}
+  .art{width:auto}
+  .back{display:block}
+  .who .sep,.who .date{display:none}
+  .dl{display:block;margin:2px 0 10px}
+  .lede{margin-top:6px}
+  .lede p{font-size:18.5px}
+  .frame{margin-top:16px}
+}
+/* Téléphone, le matin d'abord. La grille se replie en une portée, le plus pressé de chaque matin ; ses routines
+   se déplient au besoin. Le message garde l'écran, ses deux gestes descendent sous le pouce. */
+.fold,.sum,.thumb,.next{display:none}
+@media (max-width:860px){
+  .week{padding:14px 16px 12px}
+  .wkhead{margin-bottom:8px}
+  .nm,.cell{overflow:hidden;transition:height .3s var(--ease),opacity .22s,visibility 0s,background .12s,color .12s}
+  .side.folded .nm,.side.folded .cell:not(.sum),.side:not(.folded) .sum{height:0;opacity:0;visibility:hidden;transition:height .3s var(--ease),opacity .16s,visibility 0s .3s}
+  .corner{display:flex;min-width:0}
+  .fold{display:flex;align-items:center;gap:7px;min-width:0;overflow:hidden;padding:0 4px 0 8px;font-size:13px;color:var(--s-muted);white-space:nowrap;border-radius:8px;transition:height .3s var(--ease),opacity .22s,visibility 0s,color .12s}
+  .fold svg{flex:none;width:11px;height:11px;transition:transform .3s var(--ease)}
+  .fold.sum{height:var(--rh)}
+  .fold.up{align-self:end;height:34px;margin-bottom:2px}
+  .side.folded .fold.up{visibility:hidden}
+  .fold.up svg{transform:rotate(180deg)}
+  .fold:active{color:var(--s-fg)}
+  .cell.sum{display:flex}
+  .side.folded .cell.sum{border-radius:0 0 8px 8px}
+  .lhead{padding:16px 16px 8px}
+  .step button{width:40px;height:40px;margin-bottom:-5px}
+  .rep{padding:12px 12px 13px}
+  .bar-in{height:52px}
+  .back{width:40px;height:40px;margin-left:-13px}
+  .acts{display:none}
+  .who .sep,.who .date{display:inline}
+  .who{flex:1}
+  .dl,.lede .dl{display:none}
+  .lede{margin-top:10px}
+  .stage{padding-bottom:calc(150px + env(safe-area-inset-bottom))}
+  .thumb{position:fixed;left:0;right:0;bottom:0;z-index:4;display:none;grid-auto-flow:column;grid-auto-columns:1fr;gap:10px;padding:10px 18px calc(10px + env(safe-area-inset-bottom));
+    background:color-mix(in srgb,var(--raised) 94%,transparent);-webkit-backdrop-filter:saturate(1.5) blur(16px);backdrop-filter:saturate(1.5) blur(16px);border-top:1px solid var(--rule)}
+  .app.reading~.thumb:not(:empty){display:flex}
+  .thumb>button{flex:1 1 0;min-width:0}.thumb>.ico{flex:0 0 46px;padding:0}.thumb .ico span{display:none}
+  .thumb button{justify-content:center;height:46px;border-radius:11px;font-size:15px}
+  .thumb .del{border-color:var(--rule);color:var(--ink-2);font-weight:600}
+  .thumb .del:active{color:var(--alert-ink);background:var(--alert-wash);border-color:transparent}
+  .thumb .del.copy:active{color:var(--ink);background:var(--sunk)}
+  .thumb svg{width:16px;height:16px}
+  .next{display:block;width:100%;margin-top:40px;padding:13px 15px 14px;border-radius:12px;background:var(--sunk)}
+  .next .kick{display:flex;justify-content:space-between;align-items:center;color:var(--muted);margin-bottom:9px}
+  .next .kick svg{width:13px;height:13px;transform:rotate(180deg);color:var(--faint)}
+  .next .top{display:flex;align-items:center;gap:6px}
+  .next .top b{font-weight:600;font-size:14.5px;color:var(--ink)}
+  .next .line{padding:4px 0 0 21px;font-size:14px;line-height:1.5;color:var(--ink-2);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .app.reading~.toast{bottom:calc(82px + env(safe-area-inset-bottom))}
+}
+@media (hover:hover) and (max-width:860px){.fold:hover{color:var(--s-fg)}.thumb .del:hover{color:var(--alert-ink);background:var(--alert-wash);border-color:transparent}.thumb .del.copy:hover{color:var(--ink);background:var(--sunk)}}
+@media (prefers-reduced-motion:reduce){.app,.app *{transition:none!important;animation:none!important}}
+</style>
+<div class="app boot" id="app">
+  <aside class="side folded" id="side" aria-label="Routines">
+    <div class="week">
+      <div class="wkhead kick"><span>Matins × routines</span><button class="keptb" id="keptb" type="button" hidden title="Les messages épinglés"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 2.5h5M6.5 2.5v4L4.5 9.5h7l-2-3v-4M8 9.5V14"/></svg>Épinglés <b>0</b></button><span class="wknav"><button type="button" id="wkprev" title="La semaine d'avant" aria-label="La semaine d'avant">‹</button><span id="wkrange"></span><button type="button" id="wknext" title="La semaine d'après" aria-label="La semaine d'après">›</button></span></div>
+      <div class="grid" id="grid" role="group" aria-label="Les matins de la semaine, par routine"></div>
+    </div>
+    <section class="list" id="list" aria-label="Rapports"><header class="lhead" id="lhead"></header><div id="items" role="listbox" aria-label="Rapports"></div>
+      <div class="key" id="key" aria-label="Légende"></div></section>
+  </aside>
+  <section class="read" id="read" aria-label="Le rapport"></section>
+</div>
+<div class="thumb" id="thumb"></div>
+<div class="toast" id="toast" role="status"></div>
+<script>
+(()=>{
+const $=id=>document.getElementById(id);
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const TZ='Europe/Paris';
+const dt=(s,o)=>new Date(s).toLocaleString('fr-FR',{timeZone:TZ,...o});
+const noon=d=>d+'T11:00:00Z';
+const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
+const longDay=d=>cap(dt(noon(d),{weekday:'long',day:'numeric',month:'long'}));
+const RANK={urgent:0,failed:1,act:2,read:3};
+const LEGEND={urgent:'urgent',act:'à faire',read:'à lire',failed:'arrêtée en route',silent:'rien de neuf'};
+// view : un matin ('2026-11-25') ou une routine ('production'). reading : au téléphone, le message occupe l'écran.
+let D,BASE='',view=null,sel=null,reading=false,shown=null,fitNow=()=>{};
+let RO={},REP={};
+
+// La grille montre sept matins ; ‹ › remontent de semaine en semaine dans les 31 matins que la purge garde.
+const WIN=7,KEPT_DAYS=31,LASTWK=Math.ceil((KEPT_DAYS-WIN)/WIN);
+let wk=0;
+const back=n=>{const out=[],end=new Date(noon(D.now.slice(0,10)));for(let i=n-1;i>=0;i--)out.push(new Date(end-i*864e5).toISOString().slice(0,10));return out};
+const allMornings=()=>back(KEPT_DAYS);
+const mornings=()=>{const all=allMornings(),end=all.length-Math.min(wk*WIN,KEPT_DAYS-WIN);return all.slice(end-WIN,end)};
+const ago=d=>Math.round((new Date(noon(D.now.slice(0,10)))-new Date(noon(d)))/864e5);
+// Changer de semaine depuis un matin ouvre le plus récent de la semaine montrée : la liste suit la grille.
+function setWeek(n){n=Math.max(0,Math.min(LASTWK,n));if(n===wk)return;wk=n;buildSide();
+  if(isDay(view)&&!mornings().includes(view))go(mornings()[WIN-1]);else render()}
+function follow(d){const n=ago(d);if(n>=0&&n<KEPT_DAYS&&!mornings().includes(d))setWeek(Math.min(LASTWK,Math.floor(n/WIN)))}
+const title=s=>(RO[s]||{}).title||s;
+const mine=s=>D.reports.filter(r=>r.routine===s&&r.level!=='silent').sort((a,b)=>b.date.localeCompare(a.date));
+const today=()=>D.now.slice(0,10);
+// « read » est aussi la colonne de lecture : le niveau prend une autre classe.
+const K=l=>l==='read'?'toread':l;
+const isDay=v=>/^\d{4}-\d{2}-\d{2}$/.test(v||'');
+const said=r=>r.level!=='silent';
+const ofMorning=d=>D.reports.filter(r=>r.date===d&&said(r)).sort((a,b)=>RANK[a.level]-RANK[b.level]||title(a.routine).localeCompare(title(b.routine)));
+// La troisième vue : les messages épinglés, sortis de leur matin et de la purge.
+const KV='epingles';
+// Épingler copie un run dans kept, sous le même id de document ; dans la page, la copie a son propre id.
+const PIN='epingle-';
+const pinOf=r=>r&&!r.kept?D.kept.find(k=>k.doc===r.id):null;
+const shownIds=()=>(isDay(view)?ofMorning(view):view===KV?D.kept:RO[view]?mine(view):[]).map(r=>r.id);
+// Un message épinglé peut dater d'une autre année : sa date la dit.
+const dayOf=r=>r.kept&&r.date.slice(0,4)!==today().slice(0,4)?cap(dt(noon(r.date),{weekday:'long',day:'numeric',month:'long',year:'numeric'})):longDay(r.date);
+const shortOf=r=>dt(noon(r.date),{day:'numeric',month:'short',...(r.date.slice(0,4)!==today().slice(0,4)?{year:'numeric'}:{})});
+const wide=()=>matchMedia('(min-width:861px)').matches;
+const still=()=>matchMedia('(prefers-reduced-motion:reduce)').matches;
+const icon=d=>`<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+const TRASH=icon('<path d="M2.5 4h11M6.5 4V2.5h3V4M4 4l.7 9.5h6.6L12 4"/>');
+const COPY=icon('<rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 5.5V3.5a1 1 0 0 0-1-1h-6a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2"/>');
+const BACK=icon('<path d="M10 3 5 8l5 5"/>');
+const KEEP=icon('<path d="M5.5 2.5h5M6.5 2.5v4L4.5 9.5h7l-2-3v-4M8 9.5V14"/>');
+const SAY=icon('<path d="M2.5 3.5h11v7.5H7l-3 2.5v-2.5H2.5z"/>');
+const DOWN=icon('<path d="M3 6l5 5 5-5"/>');
+
+const REST='<svg viewBox="0 0 10 18" aria-hidden="true"><path d="M2.2 1.2 6.6 5.4 3.2 9.2 6.8 13C4.2 12.4 2.4 13.8 3.4 16.4"/></svg>';
+const mk=(lv,cls)=>{const m=el('i','mk m-'+lv+(cls?' '+cls:''));m.setAttribute('aria-hidden','true');if(lv==='silent')m.innerHTML=REST;return m};
+const slot=lv=>{const s=el('span','slot');s.append(mk(lv));return s};
+const LONG={weekday:'long',day:'numeric'};
+let G={heads:[],rows:[],sums:[]};
+
+// La grille se construit une fois par jeu de données ; la navigation ne fait que repeindre ses classes,
+// pour que le survol et le focus ne se perdent pas à chaque clic.
+function buildSide(){
+  const box=$('grid');box.textContent='';G={heads:[],rows:[],sums:[]};
+  const N=mornings();
+  // Au téléphone, la grille se replie : sa clé de pliage tient dans le coin, puis en tête de la portée résumée.
+  const folder=cls=>{const b=el('button','fold '+cls,D.routines.length+' routines');b.type='button';b.insertAdjacentHTML('beforeend',DOWN);b.onclick=()=>fold();return b};
+  const corner=el('span','corner');corner.append(folder('up'));
+  box.append(corner);
+  for(const d of N){
+    const h=el('button','hd'+(d===today()?' today':''));h.type='button';
+    h.append(el('i',null,dt(noon(d),{weekday:'short'}).replace('.','')),el('b',null,dt(noon(d),{day:'numeric'})));
+    const long=cap(dt(noon(d),{weekday:'long',day:'numeric',month:'long'}));
+    h.setAttribute('aria-label',(d===today()?'Ce matin, ':'')+long);h.title=(d===today()?'Ce matin · ':'')+long;
+    h.onclick=()=>go(d);h.onmouseenter=()=>hover(d,null);h.onmouseleave=()=>hover(null,null);
+    box.append(h);G.heads.push({d,el:h})}
+  // La portée résumée : pour chaque matin, le level le plus pressé de ses messages.
+  const top=d=>{const all=D.reports.filter(x=>x.date===d);if(!all.length)return null;
+    const s=all.filter(said).sort((a,b)=>RANK[a.level]-RANK[b.level])[0];return s?s.level:'silent'};
+  box.append(folder('sum'));
+  N.forEach((d,i)=>{
+    const lv=top(d),c=el('button','cell sum'+(lv==='silent'||lv==='failed'?' '+lv:'')+(i===N.length-1?' re':''));c.type='button';
+    if(lv){const join=lv==='act'?(top(N[i-1])==='act'?' jl':'')+(top(N[i+1])==='act'?' jr':''):'';c.append(mk(lv,join.trim()))}
+    c.setAttribute('aria-label',cap(dt(noon(d),LONG))+' : '+(lv?LEGEND[lv]:'pas de passage'));c.onclick=()=>go(d);
+    box.append(c);G.sums.push({d,el:c})});
+  D.routines.forEach((r,ri)=>{
+    const nm=el('button','nm',r.title);nm.type='button';nm.title=`${r.title} · ${r.when}`;
+    nm.onclick=()=>go(r.id);nm.onmouseenter=()=>hover(null,r.id);nm.onmouseleave=()=>hover(null,null);
+    box.append(nm);const row={r,nm,cells:[]};G.rows.push(row);
+    const at=i=>D.reports.find(x=>x.routine===r.id&&x.date===N[i]);
+    N.forEach((d,i)=>{
+      const rep=at(i),lv=rep&&rep.level,live=rep&&lv!=='silent';
+      const c=el(live?'button':'span','cell'+(lv==='silent'||lv==='failed'?' '+lv:'')+(i===N.length-1?' re':'')+(ri===D.routines.length-1?' last':''));
+      if(live)c.type='button';
+      if(rep){
+        const join=lv==='act'?(at(i-1)&&at(i-1).level==='act'?' jl':'')+(at(i+1)&&at(i+1).level==='act'?' jr':''):'';
+        c.append(mk(lv,join.trim()))}
+      const day=cap(dt(noon(d),LONG));
+      if(live){c.setAttribute('aria-label',`${r.title}, ${day} : ${LEGEND[lv]}`);c.onclick=()=>openIn(r.id,rep.id)}
+      else if(rep){c.setAttribute('role','img');c.setAttribute('aria-label',`${r.title}, ${day} : ${LEGEND[lv]}`)}
+      c.onmouseenter=()=>{hover(d,r.id);tip(c,r,d,rep)};c.onmouseleave=()=>{hover(null,null);tip()};
+      if(live)c.onfocus=()=>tip(c,r,d,rep);if(live)c.onblur=()=>{if(!c.matches(':hover'))tip()};
+      box.append(c);row.cells.push({d,rep,el:c})})});
+  $('wkrange').textContent=dt(noon(N[0]),{day:'numeric',month:N[0].slice(5,7)===N[6].slice(5,7)?undefined:'short'}).replace('.','')+' – '+dt(noon(N[6]),{day:'numeric',month:'short'}).replace('.','');
+  $('wkprev').disabled=wk>=LASTWK;$('wknext').disabled=wk<=0;
+  renderKey();paintSide();fold($('side').classList.contains('folded'))}
+
+function paintSide(){
+  const kb=$('keptb');if(kb){kb.classList.toggle('on',view===KV);kb.setAttribute('aria-current',view===KV)}
+  const sr=REP[sel],vN=isDay(view)?view:null,vR=vN?null:view,xN=vR&&sr?sr.date:null,xR=vN&&sr?sr.routine:null;
+  for(const h of G.heads){h.el.classList.toggle('on',h.d===vN);h.el.classList.toggle('x',h.d===xN);h.el.setAttribute('aria-current',h.d===vN)}
+  for(const s of G.sums){s.el.classList.toggle('cv',s.d===vN);s.el.classList.toggle('cx',s.d===xN)}
+  let first=null;
+  for(const {r,nm,cells} of G.rows){
+    nm.classList.toggle('on',r.id===vR);nm.classList.toggle('x',r.id===xR);nm.setAttribute('aria-current',r.id===vR);
+    for(const c of cells){
+      const e=c.el,on=!!(c.rep&&c.rep.id===sel&&sr);
+      e.classList.toggle('cv',c.d===vN);e.classList.toggle('cx',c.d===xN);e.classList.toggle('rv',r.id===vR);e.classList.toggle('rx',r.id===xR);e.classList.toggle('on',on);
+      if(e.tagName==='BUTTON'){e.tabIndex=on?0:-1;first=first||e;e.setAttribute('aria-pressed',on)}}}
+  if(!sr&&first)first.tabIndex=0}
+
+function fold(on){const s=$('side');s.classList.toggle('folded',on);
+  for(const b of s.querySelectorAll('.fold'))b.setAttribute('aria-expanded',!s.classList.contains('folded'))}
+
+function hover(d,rid){
+  for(const h of G.heads)h.el.classList.toggle('hv',h.d===d);
+  for(const {r,nm,cells} of G.rows){nm.classList.toggle('hv',r.id===rid);for(const c of cells)c.el.classList.toggle('hv',(d&&c.d===d)||(rid&&r.id===rid))}}
+
+// Le détail d'une case, tout de suite : la forme dit le level, l'infobulle dit le reste.
+let tipEl;
+function tip(c,r,d,rep){
+  tipEl=tipEl||document.body.appendChild(el('div','tip'));tipEl.classList.remove('on');
+  if(!c)return;
+  const lv=rep?rep.level:null;tipEl.textContent='';
+  const th=el('div','th');if(lv)th.append(mk(lv));
+  th.append(el('b',null,r.title));
+  tipEl.append(th,el('div','tm',cap(dt(noon(d),LONG))+' · '+(lv?LEGEND[lv]:'pas de passage')));
+  if(rep&&lv!=='silent'&&rep.gist)tipEl.append(el('div','tg',nb(rep.gist)));
+  else if(!rep)tipEl.append(el('div','tg q','Cette routine n\'est pas passée ce matin-là.'));
+  else if(lv==='silent')tipEl.append(el('div','tg q','Elle est passée : rien de neuf.'));
+  const b=c.getBoundingClientRect();tipEl.style.left=Math.min(b.right+12,innerWidth-280)+'px';
+  tipEl.style.top='0px';const h=tipEl.offsetHeight;tipEl.style.top=Math.max(8,Math.min(innerHeight-h-8,b.top+b.height/2-h/2))+'px';
+  tipEl.classList.add('on')}
+
+function renderKey(){
+  const k=$('key');k.textContent='';k.append(el('div','kick',wk?'Ces sept matins':'Cette semaine'));
+  const N=mornings(),n={};for(const r of D.reports)if(N.includes(r.date))n[r.level]=(n[r.level]||0)+1;
+  for(const lv of ['urgent','act','read','silent','failed']){
+    const c=n[lv]||0,i=el('div','ki'+(c?'':' zero')+(lv==='failed'?' fail':''));
+    i.append(mk(lv),el('span',null,LEGEND[lv]),el('span','kn',c));k.append(i)}}
+
+// Le gist ne sert qu'à l'affichage : insécables françaises, pour qu'un « % » ou un « : » ne commence pas une ligne.
+const nb=t=>t.replace(/ ([%:;!?»])/g,'\u202f$1').replace(/« /g,'«\u202f');
+// En tête, le gist se compose comme un texte : un nombre garde son unité, l'apostrophe est typographique.
+const tie=t=>nb(t).replace(/(\d) (?=(?:h|min|s|ms|j|Go|Mo|janv|févr|mars|avr|mai|juin|juil|août|sept|oct|nov|déc)(?!\p{L}))/gu,'$1\u00a0').replace(/(\d\u00a0h) (?=\d)/g,'$1\u00a0').replace(/(?<=\p{L})'(?=\p{L})/gu,'’');
+const SHORT={weekday:'short',day:'numeric'};
+function card(r,showRoutine=true){if(r.kept)return keptCard(r);
+  const b=el('button','rep '+K(r.level));b.type='button';b.setAttribute('role','option');b.setAttribute('aria-selected',sel===r.id);b.dataset.id=r.id;b.dataset.gist=r.gist;
+  const txt=el('span','txt');txt.append(el('b',null,showRoutine?title(r.routine):cap(dt(noon(r.date),SHORT).replace('.',''))),nb(r.gist));
+  b.title=nb(r.gist);b.append(slot(r.level),txt);b.onclick=()=>pick(r.id);return b}
+
+function keptCard(r){
+  const b=el('button','rep '+K(r.level));b.type='button';b.setAttribute('role','option');b.setAttribute('aria-selected',sel===r.id);b.dataset.id=r.id;
+  const txt=el('span','txt');txt.append(el('b',null,title(r.routine)),el('span','kd',shortOf(r)),nb(r.gist));
+  b.title=nb(r.gist);b.append(slot(r.level),txt);b.onclick=()=>pick(r.id);return b}
+function renderList(){
+  const h=$('lhead'),box=$('items'),held=!!box.querySelector(':focus-visible');h.textContent='';box.textContent='';
+  // ‹ › : le matin ou la routine voisine, dans l'ordre de la grille.
+  const stepper=(list,noun)=>{const i=list.indexOf(view),step=el('span','step');
+    for(const [sign,j,lab] of [['‹',i-1,noun+' précédente'],['›',i+1,noun+' suivante']]){
+      const x=el('button',null,sign);x.type='button';x.title=lab;x.setAttribute('aria-label',lab);x.disabled=!list[j];if(list[j])x.onclick=()=>go(list[j]);step.append(x)}
+    return step};
+  const heading=(kicker,name,step)=>{const row=el('div','dayh');row.append(el('h1',null,name),step);h.append(el('div','kicker',kicker),row)};
+  if(isDay(view)){
+    const reps=ofMorning(view);
+    heading(view===today()?'Ce matin':'Le matin du',longDay(view),stepper(allMornings(),'Matin'));
+    if(!reps.length){box.append(el('div','empty-day','Aucune routine n\'est passée ce matin-là.'));return}
+    reps.forEach(r=>box.append(card(r)))}
+  else if(view===KV){
+    heading('Hors des matins','Épinglés',el('span','step'));
+    if(!D.kept.length)box.append(el('div','empty-day','Rien d\'épinglé. Épingler un message en garde une copie ici, hors de la purge des 31 matins ; il reste aussi à son matin.'));
+    D.kept.forEach(r=>box.append(card(r)))}
+  else{const r=RO[view];heading(r.when,r.title,stepper(D.routines.map(x=>x.id),'Routine'));h.querySelector('.dayh h1').after(feedbackButton(view));
+    mine(view).forEach(x=>box.append(card(x,false)))}
+  if(held){const b=box.querySelector('[aria-selected="true"]');if(b)b.focus({preventScroll:true})}}
+
+const FONTS='https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Space+Grotesk:wght@500;600&display=swap';
+const CSP="default-src 'none'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src data:";
+const PLAY_CSP="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src data: blob:";
+const PLAY_VARS='--bg --surface --fg --muted --faint --line --accent --accent-soft --ok --ok-soft --warn --warn-soft --alert --alert-soft --s1 --s2 --s3 --s4 --f-display --f-body --f-mono'.split(' ');
+// Le body garde ses variables (base-css) ; la page ne lui règle que la lecture : mesure, interlignage, échelle, tableaux et graphes.
+const SKIN=`html,body{background:transparent}html{overflow:hidden}
+body{max-width:none;margin:0;padding:0 8px;font:15.5px/1.6 var(--f-body);color:color-mix(in srgb,var(--fg) 90%,var(--bg));-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;font-kerning:normal;overflow-wrap:break-word}
+b,strong,h1,h2,h3,h4,th{color:var(--fg)}
+p{margin:.8em 0;text-wrap:pretty}
+h1,h2,h3,h4{font-weight:600;letter-spacing:-.012em;text-wrap:balance}
+h1{font-size:22px;margin:1.6em 0 .5em}h2{font-size:19px;margin:1.8em 0 .5em}h3{font-size:16px;margin:1.9em 0 .45em}
+ul,ol{margin:.8em 0;padding-left:1.3em}li{margin:.32em 0}li::marker{color:var(--faint)}
+a{text-decoration-thickness:1px;text-underline-offset:3px;text-decoration-color:color-mix(in srgb,var(--accent) 38%,transparent)}a:hover{text-decoration-color:currentColor}
+blockquote{margin:.7em 0 1.1em;padding:.7em 1em .75em;border-left:3px solid var(--accent);border-radius:0 8px 8px 0;background:var(--surface);color:var(--fg)}
+hr{border:0;border-top:1px solid var(--line);margin:2em 0}
+pre{overflow-x:auto;margin:1em 0;padding:12px 14px;border-radius:8px;background:var(--surface);font:13px/1.55 var(--f-mono)}pre code{padding:0;background:none}
+img{max-width:100%;height:auto}
+body>svg{margin:1.3em 0 .7em}
+.fig{margin:1.3em 0 1.4em}.fig svg{overflow:visible}
+.fig.play{margin:1.3em 0 1.4em}
+.fig.gv{overflow-x:auto;scrollbar-width:thin;position:relative;cursor:zoom-in;padding-top:30px}.fig.gv svg{display:block;margin:0 auto;height:auto}
+.figzoom{position:absolute;top:0;right:0;width:28px;height:28px;padding:0;display:grid;place-items:center;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--muted);cursor:zoom-in;opacity:.75}.figzoom svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}.fig.gv:hover .figzoom{opacity:1;color:var(--fg)}
+.fig.gv text{fill:var(--fg)}.fig.gv .graph>polygon{fill:none;stroke:none}.fig.gv .cluster>:is(polygon,path){fill:none;stroke:var(--line)}
+.fig.gv .node>:is(polygon,path,ellipse){fill:var(--surface);stroke:var(--faint)}
+.fig.gv .edge>path{stroke:var(--muted)}.fig.gv .edge>polygon{fill:var(--muted);stroke:var(--muted)}
+.fig-err{margin:1em 0;padding:.6em .9em;border-radius:8px;background:var(--alert-soft);color:var(--alert);font-size:13px}
+.vl-tip{position:fixed;z-index:9;pointer-events:none;max-width:240px;padding:6px 9px;border-radius:7px;background:var(--fg);color:var(--bg);font:12.5px/1.45 var(--f-body)}
+.vl-tip b{font-weight:600}
+[data-scroll]{overflow-x:auto;scrollbar-width:thin;margin:1.2em 0 1.4em}
+:root table{margin:1.2em 0 1.4em;font-size:14px;line-height:1.45;font-variant-numeric:tabular-nums}
+:root [data-scroll]>table{margin:0}
+[data-short]{white-space:nowrap}
+:root table th{padding:0 14px 8px 0;font-size:11px;font-weight:600;color:var(--muted);vertical-align:bottom;border-bottom:1px solid color-mix(in srgb,var(--fg) 30%,var(--line))}
+:root table td{padding:8px 14px 8px 0;border-bottom:1px solid var(--line)}
+:root table th:last-child,:root table td:last-child{padding-right:0}
+:root body>:first-child,:root body>style:first-child+*{margin-top:0}
+:root body>:last-child{margin-bottom:0}
+::selection{background:var(--accent-soft)}
+@media (max-width:440px){body{font-size:16px}table[data-wide] td:not([data-short]){min-width:164px}}
+html[data-phone] [data-scroll]{scrollbar-width:none;background:linear-gradient(to left,var(--bg) 40%,transparent) right/40px 100% no-repeat local,linear-gradient(to left,color-mix(in srgb,var(--fg) 14%,transparent),transparent) right/14px 100% no-repeat scroll}
+html[data-phone] table[data-pin] :is(td,th):first-child{position:sticky;left:0;z-index:1;background:var(--bg)}
+html[data-phone] table[data-pin] :is(td,th):first-child::after{content:"";position:absolute;top:0;bottom:-1px;left:100%;width:12px;pointer-events:none;opacity:0;transition:opacity .15s;background:linear-gradient(to right,color-mix(in srgb,var(--fg) 13%,transparent),transparent)}
+html[data-phone] [data-scrolled] table[data-pin] :is(td,th):first-child::after{opacity:1}`;
+
+// Les figures d'un body (graphes Vega-Lite, schémas Graphviz) : du texte, que la page dessine dans le cadre (qui n'exécute rien).
+const VEGA=['vega@6.4.0/build/vega.min.js','vega-lite@6.5.0/build/vega-lite.min.js','vega-embed@7.3.0/build/vega-embed.min.js'];
+const GRAPHVIZ='@hpcc-js/wasm-graphviz@1.32.0/dist/index.js';
+const libs={};
+const loadLib=files=>{const k=files.join();return libs[k]=libs[k]||files.reduce((p,f)=>p.then(()=>new Promise((ok,ko)=>{
+  const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/'+f;s.onload=ok;s.onerror=()=>ko(new Error('librairie injoignable'));document.head.append(s)})),Promise.resolve())
+  .catch(e=>{delete libs[k];throw e})};
+// Une figure prend la place de sa source ; si elle ne se dessine pas, la raison s'affiche à sa place.
+const figures=(d,type,cls)=>[...d.querySelectorAll(`script[type="${type}"]`)].map(s=>{const b=d.createElement('div');b.className='fig '+cls;s.replaceWith(b);return [b,s.textContent]});
+const figFail=(b,what,why)=>{b.className='fig-err';b.textContent=what+' non rendu : '+String(why).slice(0,240)};
+const VL_LOCALE={number:{decimal:',',thousands:'\u202f',grouping:[3],currency:['','\u00a0€']},
+  time:{dateTime:'%A %e %B %Y à %X',date:'%d/%m/%Y',time:'%H:%M:%S',periods:['AM','PM'],
+    days:['dimanche','lundi','mardi','mercredi','jeudi','vendredi','samedi'],shortDays:['dim.','lun.','mar.','mer.','jeu.','ven.','sam.'],
+    months:['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'],
+    shortMonths:['janv.','févr.','mars','avr.','mai','juin','juil.','août','sept.','oct.','nov.','déc.']}};
+// Le thème vient des variables du cadre, lues au rendu : une spec ne porte ni couleur ni largeur.
+function vlConfig(d){
+  const cs=getComputedStyle(d.documentElement),v=n=>cs.getPropertyValue(n).trim(),fg=v('--fg'),muted=v('--muted'),line=v('--line');
+  const font='IBM Plex Sans, system-ui, sans-serif',dark=cs.colorScheme.includes('dark');
+  return{background:null,font,padding:{left:0,right:4,top:4,bottom:0},autosize:{type:'fit-x',contains:'padding'},view:{stroke:null},
+    title:{color:fg,fontSize:14,fontWeight:600,anchor:'start',offset:12,font},
+    axis:{labelColor:muted,titleColor:muted,domainColor:line,tickColor:line,gridColor:line,labelFontSize:11.5,titleFontSize:11.5,titleFontWeight:500,labelFont:font,titleFont:font},
+    axisX:{grid:false,labelAngle:0},axisY:{domain:false,ticks:false,gridDash:[2,3]},
+    legend:{labelColor:fg,titleColor:muted,labelFontSize:12.5,orient:'top',direction:'horizontal',symbolType:'circle',title:null,labelFont:font},
+    range:{category:[v('--s1'),v('--s2'),v('--s3'),v('--s4'),v('--accent'),v('--alert')],ramp:{scheme:dark?'viridis':'blues'}},
+    mark:{color:v('--s1')},rule:{color:muted},text:{color:muted,fontSize:11.5,font},line:{strokeWidth:2.2},point:{size:36,filled:true},
+    bar:{cornerRadiusTopLeft:2,cornerRadiusTopRight:2}}}
+// L'infobulle vit dans le cadre : celle de Vega s'accrocherait à la page, loin du graphe.
+function vlTooltip(d){
+  const tip=d.createElement('div');tip.className='vl-tip';tip.hidden=true;d.body.append(tip);
+  return(_h,event,_item,value)=>{
+    if(value==null||value===''){tip.hidden=true;return}
+    tip.textContent='';
+    if(typeof value==='object')for(const [k,x] of Object.entries(value)){const r=d.createElement('div'),b=d.createElement('b');b.textContent=k+' ';r.append(b,String(x));tip.append(r)}
+    else tip.textContent=String(value);
+    tip.hidden=false;tip.style.left=Math.min(event.clientX+12,d.documentElement.clientWidth-tip.offsetWidth-4)+'px';tip.style.top=(event.clientY+14)+'px'}}
+// Vega adresse ses dégradés par l'URL de la page ; dans le cadre, ils ne se trouvent que par leur #id.
+const vlGradients=box=>{for(const n of box.querySelectorAll('[fill^="url("],[stroke^="url("]'))for(const a of ['fill','stroke']){const x=n.getAttribute(a);if(x&&x.startsWith('url(')&&!x.startsWith('url(#'))n.setAttribute(a,x.replace(/url\([^#)]*#/,'url(#'))}};
+async function drawCharts(d,fit){
+  const boxes=figures(d,'application/vnd.vegalite+json','vl');
+  if(!boxes.length)return;
+  const fail=(b,why)=>figFail(b,'Graphe',why);
+  try{await loadLib(VEGA)}catch(e){for(const [b] of boxes)fail(b,e.message);fit();return}
+  const config=vlConfig(d),tooltip=vlTooltip(d),views=new Map();
+  // Un graphe prend la largeur du cadre au moment où il se dessine : il se redessine quand elle change
+  // (au téléphone, le message se rend avant que son volet s'affiche).
+  let drawn=-1,busy=null;
+  const draw=async()=>{const w=d.documentElement.clientWidth;if(!w||w===drawn)return;drawn=w;
+    for(const [b,text] of boxes){
+      if(b.className==='fig-err')continue;
+      try{views.get(b)?.finalize();b.textContent='';
+        const res=await vegaEmbed(b,{...JSON.parse(text),width:'container'},{actions:false,renderer:'svg',config,tooltip,formatLocale:VL_LOCALE.number,timeFormatLocale:VL_LOCALE.time});
+        views.set(b,res.view);vlGradients(b)}
+      catch(e){fail(b,e.message||String(e))}}
+    fit()};
+  const redraw=()=>{busy=(busy||Promise.resolve()).then(draw)};
+  redraw();
+  try{new ResizeObserver(()=>{if(d.documentElement.clientWidth!==drawn)redraw()}).observe(d.documentElement)}catch(_){}}
+
+// Un schéma est une source DOT, que Graphviz place (dot, en WebAssembly) et que la page habille : la police et
+// les tailles avant le placement, qui en dépend ; les couleurs par la feuille du cadre, qui l'emportent sur
+// celles de la source et suivent le thème.
+const GV_DEFAULTS='bgcolor="transparent";fontname="IBM Plex Sans";fontsize=12;pad="0.05";node[shape=box,style=rounded,fontname="IBM Plex Sans",fontsize=12,margin="0.12,0.06",width=0,height=0];edge[fontname="IBM Plex Sans",fontsize=12,arrowsize=0.7];';
+let graphviz=null;
+const loadGraphviz=()=>graphviz=graphviz||import('https://cdn.jsdelivr.net/npm/'+GRAPHVIZ).then(m=>m.Graphviz.load())
+  .catch(e=>{graphviz=null;throw new Error('librairie injoignable')});
+// Un schéma suit la largeur du message sans descendre sous 60 % de sa taille, où son texte se lit encore ;
+// au-delà, il défile, comme un tableau.
+async function drawDiagrams(d,fit){
+  const boxes=figures(d,'text/vnd.graphviz','gv');
+  if(!boxes.length)return;
+  const fail=(b,why)=>figFail(b,'Schéma',why);
+  let gv;try{gv=await loadGraphviz()}catch(e){for(const [b] of boxes)fail(b,e.message);fit();return}
+  for(const [b,text] of boxes){
+    try{const i=text.indexOf('{');if(i<0)throw new Error('pas de graphe');
+      b.innerHTML=gv.dot(text.slice(0,i+1)+GV_DEFAULTS+text.slice(i+1)).replace(/^[\s\S]*?(?=<svg)/,'');
+      b.querySelectorAll('title').forEach(t=>t.remove());
+      const g=b.querySelector('svg'),w=g&&g.viewBox.baseVal.width*4/3;
+      if(w){g.removeAttribute('width');g.removeAttribute('height');g.style.width=`max(100%, ${Math.round(w*.6)}px)`;g.style.maxWidth=Math.round(w)+'px'}
+      if(g){const z=d.createElement('button');z.type='button';z.className='figzoom';z.innerHTML='<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M9.5 2.5h4v4M13.5 2.5 9 7M6.5 13.5h-4v-4M2.5 13.5 7 9"/></svg>';z.title='Voir le schéma en grand';z.setAttribute('aria-label','Agrandir le schéma');b.append(z);
+        b.addEventListener('click',e=>{if(!e.target.closest('a'))enlarge(g,d)})}}
+    catch(e){fail(b,e.message||String(e))}}
+  fit()}
+
+// Agrandir : le schéma s'ouvre à la taille de l'écran, dans la page. La copie emporte ses couleurs calculées,
+// puisque les styles du cadre ne la suivent pas.
+function enlarge(src,d){
+  const w=d.defaultView,c=src.cloneNode(true),from=[src,...src.querySelectorAll('*')],to=[c,...c.querySelectorAll('*')];
+  from.forEach((e,i)=>{const cs=w.getComputedStyle(e);for(const k of ['fill','stroke','stroke-width','font-family','font-size','font-weight'])to[i].style.setProperty(k,cs.getPropertyValue(k))});
+  c.style.cssText='';c.removeAttribute('width');c.removeAttribute('height');
+  const dl=el('dialog','lb'),x=el('button','lbx','×');x.type='button';x.title='Fermer';x.setAttribute('aria-label','Fermer');
+  const rs=getComputedStyle($('read')),bg=rs.backgroundColor;dl.style.background=/^rgba\(.*, 0\)$|transparent/.test(bg)?getComputedStyle(document.body).backgroundColor:bg;dl.style.color=rs.color;
+  dl.append(c,x);document.body.append(dl);dl.onclick=()=>dl.close();dl.onclose=()=>dl.remove();dl.showModal()}
+
+// Une figure interactive (un jeu, un simulateur) exécute son code : jamais dans le cadre du message, qui partage
+// l'origine de la page et donc l'accès à sa base. Elle tourne dans son propre iframe, d'origine opaque, sans réseau,
+// posé par-dessus une réserve de sa hauteur dans le message ; seules les variables du thème lui sont passées.
+function drawPlays(d,f,fr){
+  const tpls=[...d.querySelectorAll('template[data-play]')];
+  if(!tpls.length)return;
+  const cs=getComputedStyle(d.documentElement),vars=PLAY_VARS.map(n=>`${n}:${cs.getPropertyValue(n).trim()}`).join(';');
+  const pairs=tpls.map(t=>{
+    const h=Math.min(Math.max(parseInt(t.dataset.height,10)||400,160),900),ph=d.createElement('div');
+    ph.className='fig play';ph.style.height=h+'px';t.replaceWith(ph);
+    const g=document.createElement('iframe');g.className='play';g.setAttribute('sandbox','allow-scripts');g.title='Figure interactive';
+    g.srcdoc=`<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="${PLAY_CSP}"><link href="${FONTS}" rel="stylesheet"><style>:root{${vars};color-scheme:${cs.colorScheme}}*{box-sizing:border-box}html{overflow-x:hidden}html,body{margin:0;background:var(--bg)}body{color:var(--fg);font:15px/1.5 var(--f-body);-webkit-font-smoothing:antialiased;display:flow-root}</style></head><body>${t.innerHTML}<script>new ResizeObserver(()=>parent.postMessage({playHeight:Math.ceil(document.body.getBoundingClientRect().height)},'*')).observe(document.body)<\/script></body></html>`;
+    fr.append(g);return [ph,g]});
+  const place=()=>{for(const [ph,g] of pairs){g.style.top=(f.offsetTop+ph.offsetTop)+'px';g.style.left=(f.offsetLeft+ph.offsetLeft)+'px';g.style.width=ph.offsetWidth+'px';g.style.height=ph.offsetHeight+'px'}};
+  place();
+  try{new ResizeObserver(place).observe(d.documentElement)}catch(_){}
+  // La hauteur suit le contenu de la figure, qui seul la connaît à cette largeur : data-height n'est que la première.
+  playListener&&removeEventListener('message',playListener);
+  playListener=e=>{const p=pairs.find(([,g])=>g.contentWindow===e.source),h=e.data&&e.data.playHeight;
+    if(p&&Number.isFinite(h)){p[0].style.height=Math.min(Math.max(h,60),1600)+'px';place()}};
+  addEventListener('message',playListener)}
+let playListener=null;
+
+function renderRead(){
+  const box=$('read'),r=REP[sel],key=r?r.id+'|'+(r.html||'').length:'';
+  if(shown===key&&box.firstChild)return;
+  shown=key;box.textContent='';box.classList.remove('scrolled');box.scrollTop=0;fitNow=()=>{};$('thumb').textContent='';
+  if(!r){box.append(el('div','blank','Choisis un rapport.'));return}
+  const bar=el('header','bar'),inn=el('div','bar-in');
+  const back=el('button','back');back.type='button';back.innerHTML=BACK;back.title='Revenir à la liste';back.setAttribute('aria-label','Revenir à la liste');back.onclick=()=>leave();
+  const who=el('div','who '+K(r.level));
+  who.append(slot(r.level),el('b',null,title(r.routine)),el('span','sep','·'),el('span','date',dayOf(r)));
+  // Les gestes existent deux fois : dans la barre sur grand écran, sous le pouce au téléphone.
+  const gestures=box=>{
+    const fb=feedbackButton(r.routine);fb.classList.add('ico');box.append(fb);
+    if(r.html){const cp=el('button','del copy ico');cp.type='button';cp.innerHTML=COPY;cp.append(el('span',null,'Copier'));cp.title='Copier le corps du message';cp.setAttribute('aria-label','Copier le corps du message');cp.onclick=()=>copyBody(r);box.append(cp)}
+    // Un run arrêté ne s'épingle pas. Dans les Épinglés, le même bouton supprime la copie.
+    if(r.level!=='failed'){
+      const k=el('button','del copy pinb');k.type='button';k.innerHTML=r.kept?TRASH:KEEP;k.append(el('span'));
+      // La copie est la dernière quand le run a été purgé : la retirer demande une seconde touche.
+      let armed=null;
+      k.onclick=e=>{if(e.detail>1)return;const pin=r.kept?r:pinOf(r);
+        if(!pin){keep(r.id);return}
+        if(r.kept&&!REP[r.doc]&&!armed){k.classList.add('arm');k.lastChild.textContent='Perdre ce message ?';armed=setTimeout(()=>{armed=null;paintPin()},4000);return}
+        clearTimeout(armed);armed=null;unpin(pin.doc)};box.append(k)}
+    return box};
+  const acts=gestures(el('div','acts'));
+  const thumb=$('thumb');thumb.textContent='';gestures(thumb);
+  inn.append(back,who,acts);bar.append(inn);
+  const stage=el('div','stage'),art=el('article','art arrive'),zoomed=el('div','zoomed');
+  const lede=el('div','lede '+K(r.level)+(/^[«“"]/.test(r.gist)?' hang':'')),meta=el('div','meta');
+  meta.append(el('span','lv'),el('span','dl',dayOf(r)));lede.append(meta,el('p',null,tie(r.gist)));
+  zoomed.append(lede);art.append(zoomed);stage.append(art);box.append(bar,stage);
+  // Au bout du message, le suivant de la liste : on continue sans repasser par elle.
+  const ids=shownIds(),nx=REP[ids[ids.indexOf(r.id)+1]];
+  if(nx){const n=el('button','next '+K(nx.level));n.type='button';
+    const k=el('div','kick','La suite');k.insertAdjacentHTML('beforeend',BACK);
+    const top=el('div','top');top.append(slot(nx.level),el('b',null,view===KV?title(nx.routine)+' · '+shortOf(nx):isDay(view)?title(nx.routine):longDay(nx.date)));
+    n.append(k,top,el('div','line',nb(nx.gist)));n.onclick=()=>show(nx.id);art.append(n)}
+  if(!r.html)return;
+  const fr=el('div','frame');zoomed.append(fr);
+  const f=document.createElement('iframe');f.setAttribute('sandbox','allow-same-origin allow-popups allow-popups-to-escape-sandbox');f.title='Rapport '+title(r.routine);
+  const ds=document.documentElement.dataset,theme=(ds.theme?` data-theme="${ds.theme}"`:'')+(ds.palette?` data-palette="${ds.palette}"`:'')+(wide()?'':' data-phone');
+  f.srcdoc=`<!doctype html><html lang="fr"${theme}><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="${CSP}"><base target="_blank"><link href="${FONTS}" rel="stylesheet"><style>${BASE}\n${SKIN}</style></head><body>${r.html}</body></html>`;
+  // La hauteur suit le contenu, dans les deux sens : scrollHeight ne redescend jamais sous la hauteur du cadre, la boîte du document si.
+  const fit=()=>{try{const d=f.contentDocument;if(!d||!d.body)return;
+    const h=Math.max(Math.ceil(d.documentElement.getBoundingClientRect().height),d.body.scrollHeight);if(h&&f.style.height!==h+'px')f.style.height=h+'px'}catch(_){}};
+  f.onload=()=>{
+    // Un tableau trop large défile dans son cadre, pas la page ; une cellule courte (une date, un nom, un nombre) ne se coupe pas.
+    try{const d=f.contentDocument;
+      d.querySelectorAll('table').forEach(t=>{const w=d.createElement('div');w.dataset.scroll='';t.replaceWith(w);w.append(t);if(t.rows[0]&&t.rows[0].cells.length>2)t.dataset.wide=''});
+      d.querySelectorAll('td,th').forEach(c=>{if(c.textContent.trim().length<15)c.dataset.short=''});
+      // Une première colonne courte (un nom, une date) reste en vue quand le tableau défile.
+      d.querySelectorAll('table[data-wide]').forEach(t=>{if([...t.rows].every(x=>x.cells[0]&&'short' in x.cells[0].dataset))t.dataset.pin=''});
+      d.querySelectorAll('[data-scroll]').forEach(w=>w.addEventListener('scroll',()=>w.toggleAttribute('data-scrolled',w.scrollLeft>2),{passive:true}))}catch(_){}
+    fit();f.classList.add('ready');fitNow=fit;
+    // Un lien du cadre s'ouvre par la page : claude.ai n'ouvre un onglet que pour un lien de l'artifact lui-même ;
+    // suivi dans le cadre, le site s'y chargerait, et la plupart (YouTube) refusent d'être encadrés.
+    try{f.contentDocument.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href^="https://"],a[href^="http://"]');if(!a)return;
+      e.preventDefault();const out=el('a');out.href=a.href;out.target='_blank';out.rel='noopener noreferrer';document.body.append(out);out.click();out.remove()})}catch(_){}
+    try{drawCharts(f.contentDocument,fit)}catch(_){}
+    try{drawDiagrams(f.contentDocument,fit)}catch(_){}
+    try{drawPlays(f.contentDocument,f,fr)}catch(_){}
+    try{new ResizeObserver(fit).observe(f.contentDocument.documentElement);f.contentDocument.fonts.ready.then(fit)}catch(_){}};
+  fr.append(f)}
+
+// L'état épinglé se repeint en place : le message ouvert ne se recharge pas.
+function paintPin(){const r=REP[sel];if(!r)return;const pin=r.kept?r:pinOf(r);
+  for(const k of document.querySelectorAll('.pinb')){k.classList.remove('arm');k.classList.toggle('pinned',!!pin&&!r.kept);
+    k.lastChild.textContent=r.kept?'Supprimer':pin?'Désépingler':'Épingler';k.setAttribute('aria-label',k.lastChild.textContent);
+    k.title=r.kept?'Supprimer : le message quitte les Épinglés'+(REP[r.doc]?' ; il reste à son matin':' ; il n\'est plus à son matin, il sera perdu'):pin?'Désépingler : la copie quitte les Épinglés':'Épingler : une copie rejoint les Épinglés, hors de la purge des 31 matins ; le message reste à son matin'}
+  const lv=$('read').querySelector('.meta .lv');if(lv)lv.textContent=LEGEND[r.level]+(pin?' · épinglé':'')}
+function render(){$('app').classList.toggle('reading',reading);if(!wide())tip();paintSide();renderList();renderRead();paintPin();syncHash()}
+function setReading(on){reading=!!(on&&REP[sel]&&!wide());render();if(reading)window.scrollTo(0,0)}
+// Au téléphone, ouvrir un message depuis la liste ajoute une entrée à l'historique : le geste retour du système ramène à la liste.
+const pushed=()=>!!(history.state&&history.state.reading);
+let listY=0;
+function leave(){if(pushed())history.back();else{setReading(false);window.scrollTo(0,listY)}}
+addEventListener('popstate',e=>{if(!D||wide())return;
+  const h=decodeURIComponent(location.hash.slice(1));
+  if(REP[h])sel=h;else if(RO[h]||isDay(h)||h===KV)view=h;
+  reading=pushed()&&!!REP[sel];render();window.scrollTo(0,reading?0:listY)});
+
+function go(v){if(isDay(v))follow(v);view=v;reading=false;sel=wide()?shownIds()[0]||null:null;render()}
+function show(id){
+  if(!wide()&&!reading){listY=scrollY;try{history.pushState({reading:true},'')}catch(_){}}
+  if(REP[id]&&!REP[id].kept)follow(REP[id].date);
+  sel=id;if(!wide())reading=true;render();$('read').scrollTop=0;if(!wide())window.scrollTo(0,0)}
+function pick(id){show(id)}
+function openIn(v,id){view=v;show(id)}
+function syncHash(){try{history.replaceState(wide()?null:history.state,'','#'+(sel&&(wide()||reading)?sel:view))}catch(_){}}
+let tt;function toast(s){const t=$('toast');t.textContent=s;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),2600)}
+document.addEventListener('keydown',e=>{
+  if(document.querySelector('dialog[open]'))return;
+  if(e.metaKey||e.ctrlKey||e.altKey||/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName))return;
+  const ids=shownIds(),i=ids.indexOf(sel),free=!e.target.closest('button,a');
+  if(e.key==='j'&&ids.length){e.preventDefault();show(ids[Math.min(i+1,ids.length-1)])}
+  else if(e.key==='k'&&ids.length){e.preventDefault();show(ids[Math.max(i-1,0)])}
+  else if(e.key==='Escape'&&reading){leave()}
+  else if((e.key==='ArrowLeft'||e.key==='ArrowRight')&&e.shiftKey){e.preventDefault();setWeek(wk+(e.key==='ArrowLeft'?1:-1))}
+  else if((e.key==='ArrowLeft'||e.key==='ArrowRight')&&view!==KV){
+    const list=isDay(view)?allMornings():D.routines.map(r=>r.id),j=list.indexOf(view)+(e.key==='ArrowLeft'?-1:1);if(list[j]){e.preventDefault();go(list[j])}}
+  else if(e.key===' '&&free&&sel&&wide()){e.preventDefault();const r=$('read');r.scrollBy({top:(e.shiftKey?-1:1)*r.clientHeight*.82,behavior:still()?'auto':'smooth'})}});
+// Après un clic de souris, le clavier revient à la page : j, k, Entrée, Échap et Espace répondent toujours.
+document.addEventListener('click',e=>{const b=e.detail>0&&e.target.closest&&e.target.closest('button');if(b)b.blur()});
+$('read').addEventListener('scroll',e=>e.currentTarget.classList.toggle('scrolled',e.currentTarget.scrollTop>4),{passive:true});
+addEventListener('scroll',()=>{if(!wide())$('read').classList.toggle('scrolled',scrollY>4)},{passive:true});
+// Avant les données, il n'y a rien à ajuster, et l'adresse garde ce qu'elle demande.
+addEventListener('resize',()=>{if(D){fitNow();if(reading&&wide())setReading(false)}});
+function load(d){D=d;RO=Object.fromEntries(D.routines.map(r=>[r.id,r]));REP=Object.fromEntries([...D.reports,...D.kept].map(r=>[r.id,r]));buildSide();
+  const kb=$('keptb');kb.hidden=!D.kept.length&&view!==KV;kb.querySelector('b').textContent=D.kept.length;
+}
+// Morning purge les runs après 31 matins. Épingler en copie un dans kept, que la purge ne lit pas ; seule la page en supprime.
+let db=null;
+// Le texte tel qu'il se lit dans le cadre, sans les figures ; sans cadre prêt, celui du HTML brut.
+function bodyText(r){
+  const f=document.querySelector('.frame iframe');
+  try{const b=f.contentDocument.body,vl=[...b.querySelectorAll('.fig,.vl-tip')];vl.forEach(x=>x.hidden=true);
+    const t=b.innerText;vl.forEach(x=>x.hidden=x.classList.contains('vl-tip'));if(t&&t.trim())return t.trim()}catch(_){}
+  const d=new DOMParser().parseFromString(r.html,'text/html');d.querySelectorAll('style,script').forEach(x=>x.remove());
+  return (d.body.innerText||d.body.textContent||'').trim()}
+// Le presse-papiers d'un cadre peut être refusé par l'hôte : execCommand prend le relais.
+async function copyBody(r){
+  const t=bodyText(r);
+  try{await navigator.clipboard.writeText(t);toast('Copié.');return}catch(_){}
+  const a=el('textarea');a.value=t;a.setAttribute('readonly','');a.style.cssText='position:fixed;top:0;left:0;opacity:0';
+  document.body.append(a);a.select();let ok=false;try{ok=document.execCommand('copy')}catch(_){}a.remove();
+  toast(ok?'Copié.':'Copie refusée par le navigateur.')}
+// Le message quitte la vue : le suivant s'ouvre au bureau, la liste revient au téléphone.
+function away(id,ids,i,said){
+  const next=ids.filter(x=>x!==id)[Math.min(Math.max(i,0),ids.length-2)];
+  sel=wide()&&next&&REP[next]?next:null;
+  if(!sel&&reading&&pushed()){toast(said);history.back();return}
+  if(!sel)reading=false;render();toast(said)}
+async function unpin(doc){
+  const id=PIN+doc,ids=shownIds(),i=ids.indexOf(id);
+  const did=view===KV?'Supprimé':'Désépinglé',failed=view===KV?'La suppression a échoué':'Désépingler a échoué';
+  if(!db){toast(failed+'.');return}
+  load({...D,kept:D.kept.filter(x=>x.doc!==doc)});
+  db.doc('kept/'+doc).delete().catch(()=>toast(failed+' : la copie revient.'));
+  if(view===KV)away(id,ids,i,did+'.');else{render();toast(did+'.')}}
+async function keep(id){
+  const r=REP[id];
+  if(!db||!r||r.kept||pinOf(r)||r.level==='failed'){toast('Ce message ne s\'épingle pas.');return}
+  const {id:_,...doc}=r,at=new Date().toISOString();
+  try{await db.doc('kept/'+id).set({...doc,kept_at:at})}
+  catch(e){toast('Épingler a échoué : '+(e&&e.code||e));return}
+  load({...D,kept:[{...doc,kept_at:at,id:PIN+id,doc:id,kept:true},...D.kept.filter(x=>x.doc!==id)].sort((a,b)=>b.date.localeCompare(a.date))});
+  render();toast('Épinglé.')}
+// Le matin courant : aujourd'hui à Paris, ou le dernier matin écrit s'il est plus loin.
+const parisDay=()=>new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Paris'}).format(new Date());
+let RUNS=null,ROUT=null,KEPT=null,booted=false;
+function compose(){
+  // Les épinglés aussi avant le premier rendu : une adresse peut en nommer un.
+  if(!RUNS||!ROUT||!KEPT||!BASE)return;
+  const reports=RUNS,last=reports.reduce((m,r)=>r.date>m?r.date:m,parisDay());
+  load({now:last+'T08:00:00',routines:ROUT,reports,kept:KEPT});
+  if(!booted){booted=true;clearTimeout(slow);
+    const h=decodeURIComponent(location.hash.slice(1));
+    try{history.replaceState(null,'')}catch(_){}
+    if(h==='gardes')h=KV;
+    if(REP[h]){go(REP[h].kept?KV:REP[h].date);show(h)}else if(RO[h]||isDay(h)||h===KV)go(h);else go(today());
+    requestAnimationFrame(()=>requestAnimationFrame(()=>$('app').classList.remove('boot')))}
+  else{if(sel&&!REP[sel])sel=wide()?shownIds()[0]||null:null;if(!REP[sel])reading=false;render()}}
+// Le feedback : le texte, à jour, de ce que le lecteur veut d'une routine (routines/morning/<slug>/feedback.md).
+// La page le lit et l'enregistre par le connecteur GitHub du lecteur, en commit sur main ; sans lui, pas de bouton.
+const GH={server:'GitHub',owner:'<owner>',repo:'<dépôt>',branch:'main'};
+const fbPath=slug=>`routines/morning/${slug}/feedback.md`;
+let mcp=null;const drafts={};
+claude.use('mcp').then(m=>{mcp=m;document.documentElement.classList.toggle('gh',!!m)}).catch(()=>{});
+function feedbackButton(slug){
+  const b=el('button','del copy fbb');b.type='button';b.innerHTML=SAY;b.append(el('span',null,'Feedback'));
+  b.title='Ce que tu veux de cette routine';b.setAttribute('aria-label','Feedback à '+title(slug));b.onclick=()=>openFeedback(slug);return b}
+const ghWhy=e=>{const c=e&&e.code;
+  if(c==='server_not_connected'||c==='needs_reauth'||c==='selection_required')return 'Le connecteur GitHub n\'est pas connecté : ajoute-le ou reconnecte-le dans les réglages de claude.ai, rubrique Connecteurs.';
+  if(c==='not_in_manifest'||c==='approval_required'||c==='not_granted')return 'GitHub n\'est pas autorisé pour cette page : accepte quand claude.ai le demande, ou ouvre le menu Permissions de la page.';
+  if(c==='server_unavailable'||c==='upstream_error')return 'GitHub ne répond pas : réessaie dans un moment.';
+  return 'GitHub a refusé : '+String(e&&e.message||e).slice(0,240)};
+async function readFeedback(slug){
+  try{const r=await mcp.callTool(GH.server,'get_file_contents',{owner:GH.owner,repo:GH.repo,path:fbPath(slug),ref:'refs/heads/'+GH.branch},{cache:false});
+    const c=r.content||[],said=c.filter(x=>x.type==='text').map(x=>x.text).join(' '),res=c.find(x=>x.type==='resource');
+    const sha=(said.match(/SHA: ([0-9a-f]{40})/)||[])[1];
+    if(!sha||!res)throw {code:'tool_error',message:'réponse inattendue de get_file_contents'};
+    return {text:res.resource.text||'',sha}}
+  catch(e){if(e&&e.code==='tool_error'&&/does not exist/i.test(e.message||''))return {text:'',sha:null};throw e}}
+function openFeedback(slug){
+  if(!mcp)return;
+  const ro=RO[slug]||{title:slug,when:''},d=el('dialog','fbd');d.setAttribute('aria-label','Feedback à '+ro.title);
+  const head=el('header'),hx=el('div'),x=el('button','x','×');x.type='button';x.setAttribute('aria-label','Fermer');
+  const h2=el('h2',null,'Feedback ');h2.append(el('span',null,'à '+ro.title));
+  hx.append(h2,el('p',null,'Ce que tu veux de cette routine : plus, moins, autrement. Elle relit ce texte à chaque passage'+(ro.when?', '+ro.when:'')+'.'));
+  head.append(hx,x);
+  const ta=el('textarea');ta.disabled=true;ta.placeholder='Lecture de '+fbPath(slug)+'…';ta.spellcheck=true;
+  const foot=el('footer'),st=el('div','st'),hist=el('a','hist','Historique');
+  hist.href=`https://github.com/${GH.owner}/${GH.repo}/commits/${GH.branch}/${fbPath(slug)}`;hist.target='_blank';hist.rel='noopener';
+  const save=el('button','save','Enregistrer');save.type='button';save.disabled=true;
+  foot.append(st,hist,save);d.append(head,ta,foot);document.body.append(d);
+  let file=null;
+  const say=(m,err)=>{st.className='st'+(err?' err':'');st.textContent=m||''};
+  const dirty=()=>!!file&&ta.value!==file.text;
+  const sync=()=>{save.disabled=!dirty();if(file)drafts[slug]=dirty()?ta.value:undefined};
+  const load=async keep=>{ta.disabled=true;say('');
+    try{file=await readFeedback(slug)}catch(e){ta.placeholder='';say(ghWhy(e),true);return}
+    ta.value=keep!=null?keep:file.text;ta.disabled=false;
+    ta.placeholder='Rien encore. Écris ce que tu veux de cette routine, en phrases qui se comprennent seules.';
+    if(keep!=null&&keep!==file.text)say('Brouillon non enregistré, repris là où tu l\'avais laissé.');
+    sync();ta.focus()};
+  const store=async()=>{if(!dirty()||save.disabled)return;save.disabled=true;ta.disabled=true;say('Enregistrement…');
+    const text=ta.value.replace(/\s*$/,'\n');
+    try{const r=await mcp.callTool(GH.server,'create_or_update_file',{owner:GH.owner,repo:GH.repo,branch:GH.branch,path:fbPath(slug),
+        content:text,message:`Feedback à ${slug}.`,...(file.sha?{sha:file.sha}:{})});
+      drafts[slug]=undefined;d.close();toast('Feedback enregistré.');return}
+    catch(e){
+      // GitHub refuse un SHA périmé : le fichier a changé ailleurs depuis l'ouverture.
+      if(e&&e.code==='tool_error'&&/sha|409|conflict/i.test(e.message||'')){say('Le fichier a changé ailleurs depuis l\'ouverture. ',true);
+        const b=el('button',null,'Repartir de sa version actuelle');b.type='button';b.onclick=()=>load();st.append(b)}
+      else say(ghWhy(e),true);
+      // Une écriture sans réponse a peut-être eu lieu : on ne réessaie que sur un nouveau clic.
+    }
+    ta.disabled=false;sync()};
+  ta.oninput=sync;save.onclick=store;
+  ta.onkeydown=e=>{if(e.key==='Enter'&&(e.metaKey||e.ctrlKey)){e.preventDefault();store()}};
+  const close=()=>{d.close()};x.onclick=close;
+  d.onclose=()=>d.remove();
+  d.showModal();load(drafts[slug])}
+
+const fail=m=>{if(!booted)$('items').textContent=m};
+const slow=setTimeout(()=>fail('Les messages ne se chargent pas encore : la base ne répond pas.'),10000);
+BASE=$('base-css').textContent;
+$('keptb').onclick=()=>go(KV);
+$('wkprev').onclick=()=>setWeek(wk+1);$('wknext').onclick=()=>setWeek(wk-1);
+claude.use('db').then(d=>{
+  if(!d){clearTimeout(slow);fail('Les messages ne sont visibles que connecté au compte de son propriétaire.');return}
+  db=d;const err=e=>{clearTimeout(slow);fail('Les messages ne se chargent pas : '+(e&&e.code||e))};
+  db.collection('routines').orderBy('order').onSnapshot(s=>{ROUT=s.docs.map(x=>({id:x.id,...x.data()}));compose()},err);
+  db.collection('runs').orderBy('date','desc').limit(1000).onSnapshot(s=>{RUNS=s.docs.map(x=>({id:x.id,...x.data()}));compose()},err);
+  db.collection('kept').orderBy('date','desc').limit(1000).onSnapshot(s=>{KEPT=s.docs.map(x=>({...x.data(),id:PIN+x.id,doc:x.id,kept:true}));compose()},e=>{KEPT=KEPT||[];compose();toast('Les épinglés ne se chargent pas : '+(e&&e.code||e))})});
+})();
+</script>

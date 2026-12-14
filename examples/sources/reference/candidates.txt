@@ -1,0 +1,5 @@
+# Domaines découverts, à valider par le propriétaire avant d'entrer dans domains.txt.
+# domaine | comment on l'a trouvé | date
+# Exemple : lignes inventées.
+observatoire.example.org | relayé par une source de confiance, lu le 27/09 | 2026-09-28
+lettre-energie.example.net | sillage d'un curateur, trois textes lus | 2026-10-14

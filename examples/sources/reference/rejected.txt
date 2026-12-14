@@ -1,0 +1,10 @@
+# Domaines et comptes jugés comme sources et non ajoutés, pour ne pas les rejuger à chaque
+# sillage (wake.py et sharers.py les taisent). Un refus de contenu tient ; un flux absent ou bloqué se revérifie un jour.
+# domaine | raison | date
+# Exemple : lignes inventées.
+# Contenu.
+bons-plans.example.com | bons plans, volume | 2026-10-30
+# Flux bloqué ou absent : à revérifier un jour.
+sans-flux.example.net | aucun flux, pas de page datée | 2026-11-03
+# Comptes Bluesky.
+relais-auto.example.org | relaie son flux RSS, rien d'autre | 2026-11-05

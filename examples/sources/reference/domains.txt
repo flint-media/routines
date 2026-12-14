@@ -1,0 +1,8 @@
+# Domaines de référence : analyses, recherche, vulgarisation, enquête, blogs et carnets.
+# Ni grands médias d'actualité (mainstream.txt), ni sites militants (removed.txt).
+# Un domaine vaut aussi pour ses sous-domaines listés tels quels ; hypotheses.org vaut pour tous
+# ses carnets. Une ligne par domaine, # pour commenter.
+# Exemple : les vraies listes de l'auteur ne sont pas publiées, ces lignes sont inventées.
+revue-analyses.example.org
+carnet-recherche.example.net
+vulgarisation.example.com

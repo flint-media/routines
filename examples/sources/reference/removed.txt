@@ -1,0 +1,5 @@
+# Domaines sortis de la référence, avec la raison. Ils ne sont pas exclus du système : ils ne
+# servent seulement plus à reconnaître une source de confiance.
+# Exemple : lignes inventées.
+# 2026-09-28 : militants ; ils attiraient des comptes militants parmi les sources de confiance.
+cause.example.org
