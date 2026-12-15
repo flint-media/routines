@@ -254,32 +254,10 @@ button.cell:hover .mk.m-act{transform:scaleY(1.35)}
 .del:hover{color:var(--alert-ink);background:var(--alert-wash)}
 .del svg{width:14px;height:14px}
 .del.copy:hover{color:var(--ink);background:var(--sunk)}
-.fbb{display:none}.gh .fbb{display:inline-flex}
-.dayh .fbb{align-self:center;margin-left:auto}.dayh .fbb+.step{margin-left:0}
-.fbd{width:min(760px,calc(100vw - 32px));height:min(780px,calc(100vh - 48px));max-width:none;max-height:none;padding:0;border:1px solid var(--rule);border-radius:14px;background:var(--raised);color:var(--ink);box-shadow:var(--shadow)}
-.fbd[open]{display:grid;grid-template-rows:auto 1fr auto}
-.fbd::backdrop{background:rgba(11,13,18,.42)}
 .lb{width:100vw;height:100vh;max-width:none;max-height:none;margin:0;padding:48px 32px 32px;border:0;box-sizing:border-box;cursor:zoom-out}
 .lb::backdrop{background:rgba(11,13,18,.6)}.lb svg{display:block;width:100%;height:100%}
 .lb .lbx{position:absolute;top:10px;right:14px;width:34px;height:34px;border-radius:8px;font-size:22px;line-height:1;color:inherit;opacity:.7}.lb .lbx:hover{opacity:1;background:rgba(127,127,127,.15)}.lb .lbx:focus:not(:focus-visible){outline:none}
 @media (max-width:640px){.lb{padding:44px 8px 12px}}
-.fbd header{display:flex;align-items:flex-start;gap:12px;padding:20px 24px 14px;border-bottom:1px solid var(--rule)}
-.fbd h2{margin:0;font:600 20px/1.3 var(--f-display)}.fbd h2 span{color:var(--muted);font-weight:500}
-.fbd header p{margin:4px 0 0;color:var(--muted);font-size:13.5px}
-.fbd .x{margin-left:auto;border:0;background:none;color:var(--muted);font-size:24px;line-height:1;padding:2px 6px;border-radius:6px;cursor:pointer}
-.fbd .x:hover{background:var(--sunk);color:var(--ink)}
-.fbd textarea{display:block;width:100%;height:100%;resize:none;border:0;padding:18px 24px;background:var(--raised);color:var(--ink);font:15px/1.6 var(--f-body)}
-.fbd textarea:focus{outline:none}
-.fbd textarea:disabled{color:var(--muted)}
-.fbd footer{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:14px 24px 18px;border-top:1px solid var(--rule);background:var(--sunk)}
-.fbd .st{font-size:13px;color:var(--muted);min-width:0;flex:1 1 240px}
-.fbd .st.err{color:var(--alert-ink)}.fbd .st a{color:var(--accent)}
-.fbd .st button{font:inherit;color:var(--accent);background:none;border:0;padding:0;text-decoration:underline;cursor:pointer}
-.fbd .hist{font-size:13px;color:var(--muted)}
-.fbd .save{border:0;border-radius:9px;padding:10px 18px;background:var(--accent);color:var(--raised);font:600 14px var(--f-body);cursor:pointer}
-.fbd .save:disabled{opacity:.45;cursor:default}
-@media (max-width:640px){.fbd{width:100vw;height:92vh;margin:auto 0 0;border-radius:16px 16px 0 0;border-width:1px 0 0}
-  .fbd header,.fbd textarea,.fbd footer{padding-left:18px;padding-right:18px}.fbd .st{flex-basis:100%}.fbd .st:empty{display:none}.fbd .hist{margin-left:auto}.fbd footer{padding-bottom:calc(16px + env(safe-area-inset-bottom))}}
 .stage{display:grid;justify-content:center;padding:0 0 120px}
 .art{width:var(--art-w);min-width:0}
 .art.arrive{animation:arrive .3s var(--ease)}
@@ -446,7 +424,6 @@ const TRASH=icon('<path d="M2.5 4h11M6.5 4V2.5h3V4M4 4l.7 9.5h6.6L12 4"/>');
 const COPY=icon('<rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 5.5V3.5a1 1 0 0 0-1-1h-6a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2"/>');
 const BACK=icon('<path d="M10 3 5 8l5 5"/>');
 const KEEP=icon('<path d="M5.5 2.5h5M6.5 2.5v4L4.5 9.5h7l-2-3v-4M8 9.5V14"/>');
-const SAY=icon('<path d="M2.5 3.5h11v7.5H7l-3 2.5v-2.5H2.5z"/>');
 const DOWN=icon('<path d="M3 6l5 5 5-5"/>');
 
 const REST='<svg viewBox="0 0 10 18" aria-hidden="true"><path d="M2.2 1.2 6.6 5.4 3.2 9.2 6.8 13C4.2 12.4 2.4 13.8 3.4 16.4"/></svg>';
@@ -577,7 +554,7 @@ function renderList(){
     heading('Hors des matins','Épinglés',el('span','step'));
     if(!D.kept.length)box.append(el('div','empty-day','Rien d\'épinglé. Épingler un message en garde une copie ici, hors de la purge des 31 matins ; il reste aussi à son matin.'));
     D.kept.forEach(r=>box.append(card(r)))}
-  else{const r=RO[view];heading(r.when,r.title,stepper(D.routines.map(x=>x.id),'Routine'));h.querySelector('.dayh h1').after(feedbackButton(view));
+  else{const r=RO[view];heading(r.when,r.title,stepper(D.routines.map(x=>x.id),'Routine'));
     mine(view).forEach(x=>box.append(card(x,false)))}
   if(held){const b=box.querySelector('[aria-selected="true"]');if(b)b.focus({preventScroll:true})}}
 
@@ -753,7 +730,6 @@ function renderRead(){
   who.append(slot(r.level),el('b',null,title(r.routine)),el('span','sep','·'),el('span','date',dayOf(r)));
   // Les gestes existent deux fois : dans la barre sur grand écran, sous le pouce au téléphone.
   const gestures=box=>{
-    const fb=feedbackButton(r.routine);fb.classList.add('ico');box.append(fb);
     if(r.html){const cp=el('button','del copy ico');cp.type='button';cp.innerHTML=COPY;cp.append(el('span',null,'Copier'));cp.title='Copier le corps du message';cp.setAttribute('aria-label','Copier le corps du message');cp.onclick=()=>copyBody(r);box.append(cp)}
     // Un run arrêté ne s'épingle pas. Dans les Épinglés, le même bouton supprime la copie.
     if(r.level!=='failed'){
@@ -903,68 +879,6 @@ function compose(){
     if(REP[h]){go(REP[h].kept?KV:REP[h].date);show(h)}else if(RO[h]||isDay(h)||h===KV)go(h);else go(today());
     requestAnimationFrame(()=>requestAnimationFrame(()=>$('app').classList.remove('boot')))}
   else{if(sel&&!REP[sel])sel=wide()?shownIds()[0]||null:null;if(!REP[sel])reading=false;render()}}
-// Le feedback : le texte, à jour, de ce que le lecteur veut d'une routine (routines/morning/<slug>/feedback.md).
-// La page le lit et l'enregistre par le connecteur GitHub du lecteur, en commit sur main ; sans lui, pas de bouton.
-const GH={server:'GitHub',owner:'<owner>',repo:'<dépôt>',branch:'main'};
-const fbPath=slug=>`routines/morning/${slug}/feedback.md`;
-let mcp=null;const drafts={};
-claude.use('mcp').then(m=>{mcp=m;document.documentElement.classList.toggle('gh',!!m)}).catch(()=>{});
-function feedbackButton(slug){
-  const b=el('button','del copy fbb');b.type='button';b.innerHTML=SAY;b.append(el('span',null,'Feedback'));
-  b.title='Ce que tu veux de cette routine';b.setAttribute('aria-label','Feedback à '+title(slug));b.onclick=()=>openFeedback(slug);return b}
-const ghWhy=e=>{const c=e&&e.code;
-  if(c==='server_not_connected'||c==='needs_reauth'||c==='selection_required')return 'Le connecteur GitHub n\'est pas connecté : ajoute-le ou reconnecte-le dans les réglages de claude.ai, rubrique Connecteurs.';
-  if(c==='not_in_manifest'||c==='approval_required'||c==='not_granted')return 'GitHub n\'est pas autorisé pour cette page : accepte quand claude.ai le demande, ou ouvre le menu Permissions de la page.';
-  if(c==='server_unavailable'||c==='upstream_error')return 'GitHub ne répond pas : réessaie dans un moment.';
-  return 'GitHub a refusé : '+String(e&&e.message||e).slice(0,240)};
-async function readFeedback(slug){
-  try{const r=await mcp.callTool(GH.server,'get_file_contents',{owner:GH.owner,repo:GH.repo,path:fbPath(slug),ref:'refs/heads/'+GH.branch},{cache:false});
-    const c=r.content||[],said=c.filter(x=>x.type==='text').map(x=>x.text).join(' '),res=c.find(x=>x.type==='resource');
-    const sha=(said.match(/SHA: ([0-9a-f]{40})/)||[])[1];
-    if(!sha||!res)throw {code:'tool_error',message:'réponse inattendue de get_file_contents'};
-    return {text:res.resource.text||'',sha}}
-  catch(e){if(e&&e.code==='tool_error'&&/does not exist/i.test(e.message||''))return {text:'',sha:null};throw e}}
-function openFeedback(slug){
-  if(!mcp)return;
-  const ro=RO[slug]||{title:slug,when:''},d=el('dialog','fbd');d.setAttribute('aria-label','Feedback à '+ro.title);
-  const head=el('header'),hx=el('div'),x=el('button','x','×');x.type='button';x.setAttribute('aria-label','Fermer');
-  const h2=el('h2',null,'Feedback ');h2.append(el('span',null,'à '+ro.title));
-  hx.append(h2,el('p',null,'Ce que tu veux de cette routine : plus, moins, autrement. Elle relit ce texte à chaque passage'+(ro.when?', '+ro.when:'')+'.'));
-  head.append(hx,x);
-  const ta=el('textarea');ta.disabled=true;ta.placeholder='Lecture de '+fbPath(slug)+'…';ta.spellcheck=true;
-  const foot=el('footer'),st=el('div','st'),hist=el('a','hist','Historique');
-  hist.href=`https://github.com/${GH.owner}/${GH.repo}/commits/${GH.branch}/${fbPath(slug)}`;hist.target='_blank';hist.rel='noopener';
-  const save=el('button','save','Enregistrer');save.type='button';save.disabled=true;
-  foot.append(st,hist,save);d.append(head,ta,foot);document.body.append(d);
-  let file=null;
-  const say=(m,err)=>{st.className='st'+(err?' err':'');st.textContent=m||''};
-  const dirty=()=>!!file&&ta.value!==file.text;
-  const sync=()=>{save.disabled=!dirty();if(file)drafts[slug]=dirty()?ta.value:undefined};
-  const load=async keep=>{ta.disabled=true;say('');
-    try{file=await readFeedback(slug)}catch(e){ta.placeholder='';say(ghWhy(e),true);return}
-    ta.value=keep!=null?keep:file.text;ta.disabled=false;
-    ta.placeholder='Rien encore. Écris ce que tu veux de cette routine, en phrases qui se comprennent seules.';
-    if(keep!=null&&keep!==file.text)say('Brouillon non enregistré, repris là où tu l\'avais laissé.');
-    sync();ta.focus()};
-  const store=async()=>{if(!dirty()||save.disabled)return;save.disabled=true;ta.disabled=true;say('Enregistrement…');
-    const text=ta.value.replace(/\s*$/,'\n');
-    try{const r=await mcp.callTool(GH.server,'create_or_update_file',{owner:GH.owner,repo:GH.repo,branch:GH.branch,path:fbPath(slug),
-        content:text,message:`Feedback à ${slug}.`,...(file.sha?{sha:file.sha}:{})});
-      drafts[slug]=undefined;d.close();toast('Feedback enregistré.');return}
-    catch(e){
-      // GitHub refuse un SHA périmé : le fichier a changé ailleurs depuis l'ouverture.
-      if(e&&e.code==='tool_error'&&/sha|409|conflict/i.test(e.message||'')){say('Le fichier a changé ailleurs depuis l\'ouverture. ',true);
-        const b=el('button',null,'Repartir de sa version actuelle');b.type='button';b.onclick=()=>load();st.append(b)}
-      else say(ghWhy(e),true);
-      // Une écriture sans réponse a peut-être eu lieu : on ne réessaie que sur un nouveau clic.
-    }
-    ta.disabled=false;sync()};
-  ta.oninput=sync;save.onclick=store;
-  ta.onkeydown=e=>{if(e.key==='Enter'&&(e.metaKey||e.ctrlKey)){e.preventDefault();store()}};
-  const close=()=>{d.close()};x.onclick=close;
-  d.onclose=()=>d.remove();
-  d.showModal();load(drafts[slug])}
-
 const fail=m=>{if(!booted)$('items').textContent=m};
 const slow=setTimeout(()=>fail('Les messages ne se chargent pas encore : la base ne répond pas.'),10000);
 BASE=$('base-css').textContent;

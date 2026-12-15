@@ -59,10 +59,10 @@ travail, pas de leçon appliquée à sa vie.
 ## Le déroulé
 
 1. **Choisis l'idée.** Relis le fil : l'idée suivante s'appuie sur ce que Thomas a déjà vu, ou ouvre
-   un des sept territoires laissé de côté depuis longtemps. Son feedback oriente, il n'enferme pas :
-   le fil ne se resserre pas sur ce qu'il a demandé. Environ un message sur trois sort du chemin :
-   un champ voisin où les mêmes idées vivent autrement (l'écologie, l'économie, le cerveau, les
-   villes, le langage, l'histoire, l'art), une idée que Thomas ne serait pas allé chercher, ou la
+   un des sept territoires laissé de côté depuis longtemps. Ce qu'il a demandé oriente, sans
+   enfermer : le fil ne se resserre pas dessus. Environ un message sur trois sort du chemin : un
+   champ voisin où les mêmes idées vivent autrement (l'écologie, l'économie, le cerveau, les villes,
+   le langage, l'histoire, l'art), une idée que Thomas ne serait pas allé chercher, ou la
    contradiction : une critique sérieuse, une limite, un emballement que le domaine a connu et ce
    qu'il en reste. Un fil qui ne surprend plus a échoué, même si chaque message est juste.
 2. **Choisis la forme** qui montre le mieux cette idée, et pas celle des deux derniers messages :

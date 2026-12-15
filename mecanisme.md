@@ -114,18 +114,6 @@ vérification automatique de claude.ai juge chaque action de connecteur et bloqu
 estime risquées ; certaines peuvent aussi rester en attente d'une approbation. Personne n'étant là
 pour approuver, une action en attente n'aboutit pas.
 
-### Les deux accès à GitHub
-
-Deux accès à GitHub coexistent, et on les confond facilement :
-
-- l'**app Claude pour GitHub** (ou le jeton GitHub du compte) donne aux sessions cloud, celles de
-  Morning, l'accès aux dépôts : cloner, et pousser par le proxy GitHub ;
-- le **connecteur MCP GitHub** de claude.ai donne à la page de Morning, et à elle seule ici, les
-  outils qui lisent et écrivent un fichier du dépôt (le bouton Feedback).
-
-L'un ne remplace pas l'autre : une session peut pousser alors que le bouton Feedback manque, ou
-l'inverse.
-
 ### Ce que l'environnement impose
 
 - **Une machine jetable.** Ce qui n'est pas poussé disparaît avec la session : la mémoire d'une
@@ -199,7 +187,6 @@ presque toujours modifier ce texte et le commiter.
 ├── PROMPT.md     la consigne : la tâche, les sources, le budget, les droits, ce que dit le message ;
 │                 en tête, quand elle passe et avec quel modèle
 ├── memory.md     ce qu'elle reprend d'un passage à l'autre, et ses rappels datés
-├── feedback.md   ce que le lecteur veut d'elle (facultatif) ; elle le lit, ne l'écrit jamais
 ├── last_run      l'heure de son dernier passage allé au bout
 └── …             ce qui est à elle : des listes, des notes de méthode, du code
 ```
@@ -229,11 +216,10 @@ pas ailleurs, au format que fixe la consigne : ce qui a déjà été dit (pour n
 et une section « Rappels », `- <date> : <quoi>`, que la routine se fixe pour plus tard. Le lecteur
 peut la corriger par un commit.
 
-**Le feedback** oriente une routine sans changer sa tâche ni ses droits : plus, moins, autrement, ou
-une liste de cas connus à ne plus signaler. Le lecteur l'édite en pratique depuis la page, au fil de
-sa lecture, ou par un commit. La routine s'y conforme ; elle n'y répond pas. C'est un étage
-intermédiaire : ce qui s'y installe et dure finit par entrer dans la consigne, et sort du feedback.
-Le feedback reste ainsi court, et la consigne dit tout ce que la routine fait.
+Ce que le lecteur veut d'une routine, plus, moins, autrement, ou une liste de cas connus à ne plus
+signaler, entre dans sa consigne par un commit : la consigne dit tout ce que la routine fait. Ce
+qu'elle doit savoir du monde, elle le constate elle-même (le DNS, une API) ; ce qui ne se lit nulle
+part est un rappel daté de sa mémoire.
 
 ### Un passage
 
@@ -252,8 +238,8 @@ Chaque nuit, l'orchestrateur :
 Chaque routine, de son côté :
 
 1. lit l'heure (`date` fait foi ; elle ne l'estime pas) ;
-2. lit sa consigne, sa mémoire, son feedback et ses trois derniers messages dans la page ; un
-   ancien message ne dit pas si ce qu'il signalait a été traité : elle le vérifie dans le monde ;
+2. lit sa consigne, sa mémoire et ses trois derniers messages dans la page ; un ancien message ne
+   dit pas si ce qu'il signalait a été traité : elle le vérifie dans le monde ;
 3. fait sa tâche, en commençant par ses rappels échus ;
 4. écrit son message, puis réécrit sa mémoire ;
 5. se déclare allée au bout (`due.py --done`), ce qui écrit son `last_run` ;
@@ -311,8 +297,8 @@ niveau inconnu) en disant quoi corriger, et prépare le document que la routine 
 **Ce que le lecteur voit.** La grille de la semaine (les matins en colonnes, une forme par niveau),
 les messages d'un matin triés par niveau, et le message ouvert ; elle remonte sur les 31 matins
 gardés, suit le thème clair ou sombre du lecteur et se lit sur un téléphone. Il peut épingler un
-message pour le garder au-delà de la purge, et éditer le feedback d'une routine. Les messages sont
-des rapports, pas des tâches : la page ne compte pas ce qui reste à faire.
+message pour le garder au-delà de la purge. Les messages sont des rapports, pas des tâches : la
+page ne compte pas ce qui reste à faire.
 
 **Ce qu'elle est.** Un seul fichier, `page.html`, à la racine du dossier de Morning : du HTML, du
 CSS et du JavaScript sans étape de construction. Il est publié comme un *artifact* de claude.ai, une
@@ -345,12 +331,6 @@ lire n'importe quoi : la page ne lui fait pas confiance.
 - Une figure interactive (un simulateur, un petit jeu) est le seul contenu qui exécute du code :
   elle tourne dans un second cadre à part, d'origine opaque, sans réseau ni accès à la page ou à sa
   base, et ne reçoit que les variables du thème.
-
-**Le bouton Feedback.** Il lit le `feedback.md` d'une routine dans le dépôt et commite la version
-éditée sur `main`, par le connecteur MCP GitHub de claude.ai, qu'elle déclare et appelle (deux
-outils : lire un fichier, créer ou mettre à jour un fichier) ; sans ce connecteur, le bouton
-n'apparaît pas. Ce n'est pas l'accès des sessions aux dépôts (« Les deux accès à GitHub », plus
-haut).
 
 ## Une routine seule
 
@@ -393,8 +373,8 @@ de la consigne au commit ; aucune ne suffit seule. Elles sont décrites pour Mor
    Internet, un niveau inconnu) est refusé avant d'être écrit. (« Le message ».)
 5. **La page.** Elle affiche chaque message dans un cadre isolé, sans réseau, et n'exécute le code
    d'une figure interactive qu'à part, sans accès à sa base. (« La page ».)
-6. **Git.** Chaque passage est un commit, que le lecteur relit et peut défaire ; une mémoire, une
-   consigne ou un feedback se corrigent par un commit. Seules les règles de protection de GitHub
+6. **Git.** Chaque passage est un commit, que le lecteur relit et peut défaire ; une mémoire ou une
+   consigne se corrigent par un commit. Seules les règles de protection de GitHub
    limiteraient ce qu'un passage peut pousser. (« Ce que l'environnement impose ».)
 
 ## Mettre en place
@@ -405,15 +385,13 @@ routines, à lire pour la forme ; seules celles de `routines/morning/` sont lanc
 
 1. **Le dépôt.** Copier `routines/morning/` en entier dans son dépôt GitHub, privé (les routines y
    écrivent leurs mémoires). Remplir les valeurs entre chevrons : `<dépôt>` (le chemin
-   `/home/user/<dépôt>` de `PROMPT.md`, et le prompt de la tâche planifiée dans `README.md`),
-   `<owner>` et `<dépôt>` dans `page.html` (où le bouton Feedback commite). Le fuseau horaire
-   (`Europe/Paris`, une constante de `due.py`, de `check.py` et de `page.html`) et la langue des
-   messages se changent hors de France. `python3 due.py` doit lister `citation`.
-2. **La page.** L'agent qui installe publie `page.html` comme artifact de claude.ai ; il déclare
-   sa base (les trois collections, chacune réservée au compte) et, pour le bouton Feedback, le
-   connecteur MCP GitHub. Il écrit son adresse à la place de `<adresse-de-ta-page>`, dans
-   `PROMPT.md` et `README.md`. Une republication sur la même adresse garde ces déclarations ; un
-   nouvel artifact doit les refaire.
+   `/home/user/<dépôt>` de `PROMPT.md`, et le prompt de la tâche planifiée dans `README.md`). Le
+   fuseau horaire (`Europe/Paris`, une constante de `due.py`, de `check.py` et de `page.html`) et la
+   langue des messages se changent hors de France. `python3 due.py` doit lister `citation`.
+2. **La page.** L'agent qui installe publie `page.html` comme artifact de claude.ai et déclare sa
+   base : les trois collections, chacune réservée au compte. Il écrit son adresse à la place de
+   `<adresse-de-ta-page>`, dans `PROMPT.md` et `README.md`. Une republication sur la même adresse
+   garde ces déclarations ; un nouvel artifact doit les refaire.
 3. **L'environnement.** En créer un dédié : ses dépôts, son accès réseau, et un secret réseau par
    API que les routines appellent, avec la clé la plus restreinte possible, bornée à ses hôtes et
    à ses chemins. `citation` n'en demande aucun.
@@ -436,7 +414,7 @@ que le nommer. L'environnement donne le réseau et des clés que l'agent ne voit
 planifiée, l'heure, le modèle, les dépôts et les connecteurs. Morning est un orchestrateur : il lit
 qui est dû, lance chacune de ses routines dans un sous-agent, vérifie son message (silent, read, act
 ou urgent) dans une page artifact, purge, commite et notifie ; une routine de Morning est un
-dossier, une consigne avec son calendrier et son modèle, une mémoire qui est un état, un feedback,
-parfois des outils. Une routine seule est l'autre façon : une seule session, qui fait sa tâche,
+dossier, une consigne avec son calendrier et son modèle, une mémoire qui est un état, parfois
+des outils. Une routine seule est l'autre façon : une seule session, qui fait sa tâche,
 commite sa mémoire et notifie. Six couches les tiennent, de la consigne au commit : les droits écrits, des
 clés que l'agent ne voit pas, le mode Auto, `check.py`, la page isolée et git.

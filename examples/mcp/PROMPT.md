@@ -18,9 +18,9 @@ font le protocole (MCP contre CLI, API ou code mode). Pas le bruit : les anniver
 plaisanteries, les reposts sans rapport avec le protocole. Chaque fait renvoie à sa source
 primaire.
 
-Thomas s'en sert déjà : il sert un serveur MCP d'une de ses applications, branche des serveurs
-MCP dans Claude Code et claude.ai, et la page Morning routine en appelle un. Quand une nouveauté
-touche à ces usages, une phrase le dit, sans forcer.
+Thomas s'en sert déjà : il sert un serveur MCP d'une de ses applications et branche des serveurs MCP
+dans Claude Code et claude.ai. Quand une nouveauté touche à ces usages, une phrase le dit, sans
+forcer.
 
 - **Connecteurs** : X et Firecrawl, tous deux **payants** ; curl pour ce qui est gratuit.
 - **Mémoire** : voir plus bas.

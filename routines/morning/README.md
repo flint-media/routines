@@ -25,7 +25,6 @@ routines/morning/
 └── <slug>/           une routine
     ├── PROMPT.md     sa consigne : ce qu'elle fait, ses droits, ce que dit son message
     ├── memory.md     ce qu'elle reprend d'un passage à l'autre
-    ├── feedback.md   ce que le lecteur veut d'elle (facultatif)
     ├── last_run      l'heure de son dernier passage allé au bout
     └── …             ce qui est à elle (une méthode, des listes, du code)
 ```
@@ -39,8 +38,8 @@ se lancent par `python3 -m unittest` depuis ce dossier.
 
 1. **L'heure.** `date -u +%Y-%m-%dT%H:%M:%SZ` et `TZ=Europe/Paris date +%F` font foi ; on ne les
    estime pas. Les fichiers de travail vont dans `/tmp/<slug>/`, jamais dans le dépôt.
-2. **Les lectures** : sa consigne, ce qu'elle dit de lire en plus, sa mémoire, son feedback, et ses
-   trois derniers messages dans la page. Un message ne dit pas s'il a été traité : ça se vérifie
+2. **Les lectures** : sa consigne, ce qu'elle dit de lire en plus, sa mémoire et ses trois
+   derniers messages dans la page. Un message ne dit pas s'il a été traité : ça se vérifie
    dans le monde (l'API, Gmail, le DNS).
 3. **Le travail** que décrit sa consigne, en commençant par les rappels échus de sa mémoire.
 4. **Son run** dans la page, puis **sa mémoire** réécrite.
@@ -64,13 +63,9 @@ plus en sort ; git garde l'histoire. Sa section « Rappels » tient ce que la ro
 s'est fixé pour plus tard, `- <date> : <ce qu'il faut faire>`. Le lecteur peut la corriger par
 un commit.
 
-**Le feedback** (`feedback.md`, facultatif) est le texte, à jour, de ce que le lecteur veut d'une
-routine : plus, moins ou autrement, dans le cadre de sa consigne. Le lecteur l'édite en entier
-depuis la page Morning routine (le bouton Feedback, qui commite sur `main`) ou par un commit ; la
-routine le lit à chaque passage et ne l'écrit jamais. Ce qui y est écrit vaut, ce qui en est effacé
-ne vaut plus ; git garde l'histoire. Il guide les choix de la routine sans changer ni ses droits ni
-sa tâche : cela reste un commit de sa consigne. Le système n'est pas une conversation : une routine
-ne répond pas à son feedback, elle s'y conforme.
+Ce que le lecteur veut d'une routine, plus, moins ou autrement, entre dans sa consigne par un
+commit : la consigne dit tout ce que la routine fait. Ce qu'elle doit savoir du monde, elle le
+constate elle-même (le DNS, l'API) ; ce qui ne se lit nulle part est un rappel daté de sa mémoire.
 
 ## Le message
 
@@ -138,12 +133,9 @@ clavier) remontent de semaine en semaine dans les 31 matins que garde la purge. 
 des rapports, pas des tâches : la page ne compte pas ce qui reste à traiter et ne relance pas ; le
 lecteur en fait ce qu'il veut. Un message ne se supprime pas : il reste à son matin jusqu'à la
 purge. Ses gestes : **Épingler**, une copie du message passe dans `kept`, hors de la purge, et se
-relit dans la vue Épinglés (le bouton en tête de la grille), tandis que le message reste à son matin
-; **Désépingler**, sur le message, et **Supprimer**, dans la vue Épinglés, retirent la copie, et
-demandent une seconde touche quand le message n'est plus à son matin. **Feedback** ouvre le
-`feedback.md` d'une routine pour l'éditer : la page le lit et le commite sur `main` par le
-connecteur GitHub de claude.ai (capacité `mcp`, outils `get_file_contents` et
-`create_or_update_file`) ; sans le connecteur, le bouton n'apparaît pas. Morning garde 31 matins, ce
+relit dans la vue Épinglés (le bouton en tête de la grille), tandis que le message reste à son
+matin ; **Désépingler**, sur le message, et **Supprimer**, dans la vue Épinglés, retirent la copie,
+et demandent une seconde touche quand le message n'est plus à son matin. Morning garde 31 matins, ce
 matin et les trente précédents, et purge les runs plus vieux. Lecture et écriture sont réservées à
 son compte (règles `admin`).
 
@@ -152,9 +144,8 @@ de `runs`, jamais ceux de `kept` (`list`, puis `delete` par `batch`) ; le passag
 les fiches. La page se change dans `page.html`, puis se republie depuis ce fichier sur la même URL
 (`Artifact`, avec `url`, sans `icon`) ; avant, une session relit l'artifact et vérifie que le
 publié est bien ce fichier, sans quoi elle y reporte d'abord l'écart. Une republication garde les
-capacités déclarées ; sur un nouvel artifact, elles se redéclarent : `db`, une règle `admin` par
-collection, et `mcp`, le connecteur GitHub du bouton Feedback (`get_file_contents`,
-`create_or_update_file`).
+capacités déclarées ; sur un nouvel artifact, elles se redéclarent : `db` et une règle `admin` par
+collection.
 
 ## Morning sur claude.ai
 

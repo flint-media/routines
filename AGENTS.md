@@ -35,6 +35,6 @@ claude.ai).
 ## La page, c'est toi
 
 Tu publies la page avec ton outil d'artifact (`Artifact`, ou `ToolSearch` avec `select:Artifact`
-s'il n'est que nommé) : `page.html`, sa base et le connecteur GitHub du bouton Feedback, comme le
-dit l'étape 2 de « Mettre en place ». Donne ensuite son adresse à la personne, pour qu'elle la mette
-en favori. Si ta session n'a pas d'outil d'artifact, dis-le-lui et arrête-toi à cette étape.
+s'il n'est que nommé) : `page.html` et sa base, comme le dit l'étape 2 de « Mettre en place ».
+Donne ensuite son adresse à la personne, pour qu'elle la mette en favori. Si ta session n'a pas
+d'outil d'artifact, dis-le-lui et arrête-toi à cette étape.
