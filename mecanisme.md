@@ -384,16 +384,22 @@ une routine de départ, `citation`, tourne sans connecteur ni clé. `examples/` 
 routines, à lire pour la forme ; seules celles de `routines/morning/` sont lancées. Dans l'ordre :
 
 1. **Le dépôt.** Copier `routines/morning/` en entier dans son dépôt GitHub, privé (les routines y
-   écrivent leurs mémoires). Remplir les valeurs entre chevrons : `<dépôt>` (le chemin
-   `/home/user/<dépôt>` de `PROMPT.md`, et le prompt de la tâche planifiée dans `README.md`). Le
-   fuseau horaire (`Europe/Paris`, une constante de `due.py`, de `check.py` et de `page.html`) et la
-   langue des messages se changent hors de France. `python3 due.py` doit lister `citation`.
+   écrivent leurs mémoires). Le plus simple est un petit dépôt dédié : chaque passage le clone en
+   entier, lit son `CLAUDE.md` et pousse sur `main`. Un gros dépôt, ou un dépôt partagé, ralentit le
+   passage et remplit l'historique des autres. Le chemin `routines/morning/` est celui que nomment
+   les consignes : le garder est le plus simple. Un autre chemin se reporte dans `PROMPT.md` et
+   `README.md` ; le code n'en dépend pas. Remplir les valeurs entre chevrons : `<dépôt>` (le chemin
+   `/home/user/<dépôt>` de `PROMPT.md`, et le prompt de la tâche planifiée dans `README.md`) et
+   `<owner>`, le compte GitHub qui porte le dépôt (`README.md`). Le fuseau horaire (`Europe/Paris`,
+   une constante de `due.py`, de `check.py` et de `page.html`) et la langue des messages se changent
+   hors de France. `python3 due.py` doit lister `citation`.
 2. **La page.** L'agent qui installe publie `page.html` comme artifact de claude.ai et déclare sa
    base : les trois collections, chacune réservée au compte. Il écrit son adresse à la place de
    `<adresse-de-ta-page>`, dans `PROMPT.md` et `README.md`. Une republication sur la même adresse
    garde ces déclarations ; un nouvel artifact doit les refaire. Selon la session, l'outil est
    `Artifact`, intégré à Claude, ou un serveur MCP d'artifacts : avec ce dernier, la page se publie
-   d'abord, et sa base se déclare ensuite (`declare_capabilities`).
+   d'abord, et sa base se déclare ensuite (`declare_capabilities`). Puis commiter et pousser sur
+   `main` : le passage clone le dépôt depuis GitHub, et ne voit rien de ce qui n'y est pas.
 3. **L'environnement.** En créer un dédié : ses dépôts, son accès réseau, et un secret réseau par
    API que les routines appellent, avec la clé la plus restreinte possible, bornée à ses hôtes et
    à ses chemins. `citation` n'en demande aucun.
