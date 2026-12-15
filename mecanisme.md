@@ -409,10 +409,11 @@ routines, à lire pour la forme ; seules celles de `routines/morning/` sont lanc
    `<owner>` et `<dépôt>` dans `page.html` (où le bouton Feedback commite). Le fuseau horaire
    (`Europe/Paris`, une constante de `due.py`, de `check.py` et de `page.html`) et la langue des
    messages se changent hors de France. `python3 due.py` doit lister `citation`.
-2. **La page.** Publier `page.html` comme artifact de claude.ai ; déclarer sa base (les trois
-   collections, chacune réservée au compte) et, pour le bouton Feedback, le connecteur MCP GitHub.
-   Écrire son adresse à la place de `<adresse-de-ta-page>`, dans `PROMPT.md` et `README.md`. Une
-   republication sur la même adresse garde ces déclarations ; un nouvel artifact doit les refaire.
+2. **La page.** L'agent qui installe publie `page.html` comme artifact de claude.ai ; il déclare
+   sa base (les trois collections, chacune réservée au compte) et, pour le bouton Feedback, le
+   connecteur MCP GitHub. Il écrit son adresse à la place de `<adresse-de-ta-page>`, dans
+   `PROMPT.md` et `README.md`. Une republication sur la même adresse garde ces déclarations ; un
+   nouvel artifact doit les refaire.
 3. **L'environnement.** En créer un dédié : ses dépôts, son accès réseau, et un secret réseau par
    API que les routines appellent, avec la clé la plus restreinte possible, bornée à ses hôtes et
    à ses chemins. `citation` n'en demande aucun.

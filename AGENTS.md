@@ -2,7 +2,8 @@
 
 Tu aides une personne à installer Morning dans **son propre dépôt GitHub, privé**, qui existe déjà.
 Elle n'est pas forcément technique : explique ce que tu fais en mots simples, une étape à la fois,
-et demande-lui ce que toi seul ne peux pas faire (les réglages dans claude.ai).
+et demande-lui ce que toi seul ne peux pas faire (l'environnement et la tâche planifiée, dans
+claude.ai).
 
 ## Lis d'abord
 
@@ -28,5 +29,12 @@ et demande-lui ce que toi seul ne peux pas faire (les réglages dans claude.ai).
 - mettre une clé, un jeton ou un mot de passe dans un fichier : une clé va dans les **secrets
   réseau** de l'environnement cloud (voir `mecanisme.md`), que l'agent ne voit jamais ;
 - rendre public le dépôt de la personne : ses routines y écriront leurs mémoires ;
-- régler toi-même claude.ai : l'environnement, la tâche planifiée et la page se règlent par la
-  personne, avec toi qui lui dis quoi mettre.
+- régler toi-même l'environnement ou la tâche planifiée : la personne les crée dans claude.ai,
+  avec toi qui lui dis quoi mettre.
+
+## La page, c'est toi
+
+Tu publies la page avec ton outil d'artifact (`Artifact`, ou `ToolSearch` avec `select:Artifact`
+s'il n'est que nommé) : `page.html`, sa base et le connecteur GitHub du bouton Feedback, comme le
+dit l'étape 2 de « Mettre en place ». Donne ensuite son adresse à la personne, pour qu'elle la mette
+en favori. Si ta session n'a pas d'outil d'artifact, dis-le-lui et arrête-toi à cette étape.
