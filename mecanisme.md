@@ -391,7 +391,9 @@ routines, à lire pour la forme ; seules celles de `routines/morning/` sont lanc
 2. **La page.** L'agent qui installe publie `page.html` comme artifact de claude.ai et déclare sa
    base : les trois collections, chacune réservée au compte. Il écrit son adresse à la place de
    `<adresse-de-ta-page>`, dans `PROMPT.md` et `README.md`. Une republication sur la même adresse
-   garde ces déclarations ; un nouvel artifact doit les refaire.
+   garde ces déclarations ; un nouvel artifact doit les refaire. Selon la session, l'outil est
+   `Artifact`, intégré à Claude, ou un serveur MCP d'artifacts : avec ce dernier, la page se publie
+   d'abord, et sa base se déclare ensuite (`declare_capabilities`).
 3. **L'environnement.** En créer un dédié : ses dépôts, son accès réseau, et un secret réseau par
    API que les routines appellent, avec la clé la plus restreinte possible, bornée à ses hôtes et
    à ses chemins. `citation` n'en demande aucun.
