@@ -23,6 +23,9 @@ claude.ai).
   une fois copié.
 - **Le `.gitignore`** : reporte dans celui de la personne les lignes qui lui manquent (les caches
   Python, les fichiers de secrets).
+- **`python3` en local** : s'il manque sur la machine, regarde si `uv` est là (c'est le cas en
+  principe) et lance les mêmes commandes par `uv run python` ; les scripts n'ont aucune
+  dépendance. Dans le cloud, `python3` est toujours là : les consignes le gardent.
 
 ## Ce que tu ne fais jamais
 
