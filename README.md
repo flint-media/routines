@@ -11,8 +11,8 @@ son propre dépôt (privé), on l'adapte, et on y écrit ses routines.
 - `mecanisme.md` : comment tout ça marche, de l'environnement cloud aux garde-fous.
 - `routines/morning/` : ce qui s'installe. L'orchestrateur (`PROMPT.md`, `README.md`, `due.py`,
   `check.py`, `page.html`) et une routine de départ, `citation`, qui tourne sans connecteur ni clé.
-- `examples/` : les routines de l'auteur, chacune dans son dossier, à lire pour la forme. Elles ne
-  tournent pas : seules celles de `routines/morning/` sont lancées.
+- `examples/morning/` : les routines de Morning de l'auteur, chacune dans son dossier, à lire pour
+  la forme. Elles ne tournent pas : seules celles de `routines/morning/` sont lancées.
 - `AGENTS.md` : la consigne pour ton agent de code, qui fait l'installation avec toi.
 - `LICENSE` : MIT ; reprends, modifie, partage.
 

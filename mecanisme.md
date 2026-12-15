@@ -380,8 +380,9 @@ de la consigne au commit ; aucune ne suffit seule. Elles sont décrites pour Mor
 ## Mettre en place
 
 Ce dépôt est un modèle : `routines/morning/` est prêt à copier, l'orchestrateur ne nomme personne et
-une routine de départ, `citation`, tourne sans connecteur ni clé. `examples/` montre d'autres
-routines, à lire pour la forme ; seules celles de `routines/morning/` sont lancées. Dans l'ordre :
+une routine de départ, `citation`, tourne sans connecteur ni clé. `examples/morning/` montre
+d'autres routines, à lire pour la forme ; seules celles de `routines/morning/` sont lancées. Dans
+l'ordre :
 
 1. **Le dépôt.** Copier `routines/morning/` en entier dans son dépôt GitHub, privé (les routines y
    écrivent leurs mémoires). Le plus simple est un petit dépôt dédié : chaque passage le clone en

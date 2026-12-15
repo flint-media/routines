@@ -13,8 +13,8 @@ claude.ai).
 
 ## Ce que ce fichier ajoute
 
-- **Les exemples ne s'installent pas tels quels.** Ceux de `examples/` sont les routines de leur
-  auteur (le lecteur y s'appelle Thomas) : ils montrent comment une routine s'écrit et grandit.
+- **Les exemples ne s'installent pas tels quels.** Ceux de `examples/morning/` sont les routines de
+  leur auteur (le lecteur y s'appelle Thomas) : ils montrent comment une routine s'écrit et grandit.
   Pars de la forme de celui qui ressemble à ce que la personne veut, et écris la sienne avec elle :
   `anglais`, `mots`, `atomic-habits` sont simples ; `emails-en-attente` lit Gmail ; une veille,
   comme `mcp`, lit des flux et des API publiques ; `stripe` lit une API privée par un secret réseau,
