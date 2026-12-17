@@ -9,18 +9,23 @@ pas commiter), celles de ce fichier l'emportent.
 
 ## Le passage
 
-Tout se lance depuis le dépôt : `cd /home/user/<dépôt>`.
+Tout se lance depuis le dépôt : `cd /home/user/<dépôt>`. La page se lit et s'écrit par l'outil
+qu'a ta session ; le README (« Lire et écrire la base ») dit ce qu'il faut en savoir.
 
 1. **Les routines dues.** Note d'abord l'heure du début, `date -u +%Y-%m-%dT%H:%M:%SZ`. Puis
    `python3 routines/morning/due.py`, une ligne `<slug> <modèle> [<effort>]` par routine. Si le
    script échoue, sa sortie est ta réponse finale, et tu t'arrêtes. Aucune ligne : aucune routine
    n'est due. Ne lis rien d'autre de `routines/morning/` : chaque sous-agent lit ce qui le concerne.
+   Si des routines sont dues et que ta session n'a aucun outil pour la base de la page (cherche-le
+   par `ToolSearch`), ta réponse finale est « Morning : page injoignable, aucune routine
+   lancée. », et tu t'arrêtes : sans la page, les routines perdraient leurs messages, et elles
+   restent dues pour le passage suivant.
 2. **Les fiches** : `python3 routines/morning/due.py --routines` donne, une ligne JSON chacune,
-   la fiche de chaque routine. `list` la collection `routines`, puis compare : le `doc_id` d'une
-   fiche est son `id`, ses données sont `title`, `when` et `order`. Une fiche nouvelle s'écrit par
-   `set`, une fiche qui a changé par `set` avec sa `version` en `if_version`, une fiche dont la routine
-   n'existe plus s'efface par `delete`, en un seul `batch` ; si rien n'a changé, rien ne s'écrit.
-   Si l'écriture échoue, dis-le en une ligne dans ta réponse finale et poursuis.
+   la fiche de chaque routine : son `id` est celui du document, ses données sont `title`, `when`
+   et `order`. Lis la collection `routines` et mets-la d'accord avec ces fiches, en une seule
+   écriture groupée : une fiche nouvelle s'ajoute, une fiche qui a changé se remplace, celle d'une
+   routine qui n'existe plus s'efface ; si rien n'a changé, rien ne s'écrit. Si l'écriture échoue,
+   dis-le en une ligne dans ta réponse finale et poursuis.
 3. **Chaque routine due** (s'il n'y en a aucune, passe à l'étape 4), l'une après l'autre, dans
    l'ordre de `due.py`. L'outil `Agent`, `subagent_type` `general-purpose`, le modèle de sa ligne,
    son effort (`effort`) s'il en donne un, et pour consigne
@@ -38,23 +43,19 @@ Tout se lance depuis le dépôt : `cd /home/user/<dépôt>`.
    dernier. Chacune de tes réponses peut partir en notification ; seule la dernière dit le passage.
 
    **Son run**, quand il a fini. Son id est `<slug>-<date du jour à Paris>`
-   (`TZ=Europe/Paris date +%F`). Si sa réponse dit `<slug> : run non écrit`, refais l'écriture :
-   `get` de cet id, puis `set` sur `runs` depuis `/tmp/<slug>/run.json`, avec sa `version` en
-   `if_version` s'il existe. Sinon `get` sur `runs` de cet id : s'il manque, ou si son `at`
-   précède l'heure du début (un run d'un passage plus tôt), la routine s'est arrêtée en route.
-   Écris alors son run arrêté,
+   (`TZ=Europe/Paris date +%F`). Si sa réponse dit `<slug> : run non écrit`, écris-le toi-même
+   dans `runs`, depuis `/tmp/<slug>/run.json`. Sinon lis ce run dans `runs` : s'il manque, ou si
+   son `at` précède l'heure du début (un run d'un passage plus tôt), la routine s'est arrêtée en
+   route. Écris alors son run arrêté,
 
        python3 routines/morning/check.py <slug> --failed --gist "<où elle s'est arrêtée>"
 
-   puis `set` avec le fichier qu'il donne en `file_path` (et la `version` lue en `if_version`
-   s'il en existait un). Le gist dit ce que tu sais : l'erreur de
-   l'outil, ou la dernière chose que la routine a rendue.
-4. **La purge** : `query` sur `runs` avec
-   `{"where": [["date", "<", "<TZ=Europe/Paris date -d '30 days ago' +%F>"]], "limit": 1000}`,
-   puis `delete` de chacun, avec sa `version` en `if_version`, par `batch` de cinquante. On
-   garde ainsi 31 matins, ce matin et les trente précédents : la page n'en montre pas plus et une
-   routine ne relit que ses derniers messages. Si la purge échoue, dis-le en une ligne dans ta
-   réponse finale.
+   puis le document du fichier qu'il donne, à la place de l'ancien s'il y en avait un. Le gist
+   dit ce que tu sais : l'erreur de l'outil, ou la dernière chose que la routine a rendue.
+4. **La purge** : efface de `runs` les documents dont la `date` précède
+   `TZ=Europe/Paris date -d '30 days ago' +%F`, par écritures groupées. On garde ainsi 31 matins,
+   ce matin et les trente précédents : la page n'en montre pas plus et une routine ne relit que ses
+   derniers messages. Si la purge échoue, dis-le en une ligne dans ta réponse finale.
 5. **Le commit du passage**, un seul : les fichiers suivis que les routines ont changés sous
    `routines/morning/` (`git add -u routines/morning/`), et leurs `last_run` nouveaux ; s'il n'y a
    rien, pas de commit. Titre « Le matin du <j> <mois, à Paris> : <slugs>. », les routines lancées,

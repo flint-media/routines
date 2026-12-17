@@ -306,8 +306,10 @@ page privée à une adresse fixe. Le fichier versionné est la source : on chang
 le republie sur la même adresse, après avoir vérifié que la version en ligne est bien ce fichier.
 
 **Sa base de données.** L'artifact a sa propre base, que la page lit en direct (elle se met à jour
-quand un message arrive) et que les sessions lisent et écrivent par un outil de claude.ai. Trois
-collections :
+quand un message arrive) et que les sessions lisent et écrivent par un outil d'artifact. Cet outil
+change selon la session (l'outil intégré `ArtifactData`, ou le serveur MCP `claude-artifacts`) :
+les consignes disent ce qu'il faut lire ou écrire, et laissent l'agent s'y prendre avec l'outil
+qu'il a. Trois collections :
 
 - `routines`, une fiche par routine (titre, calendrier, ordre), que l'orchestrateur tient à jour
   depuis les en-têtes ;
@@ -396,9 +398,10 @@ l'ordre :
    hors de France. `python3 due.py` doit lister `citation`.
 2. **La page.** L'agent qui installe publie `page.html` comme artifact de claude.ai et déclare sa
    base : les trois collections, chacune réservée au compte. Il écrit son adresse à la place de
-   `<adresse-de-ta-page>`, dans `PROMPT.md` et `README.md`. Une republication sur la même adresse
-   garde ces déclarations ; un nouvel artifact doit les refaire. Selon la session, l'outil est
-   `Artifact`, intégré à Claude, ou un serveur MCP d'artifacts : avec ce dernier, la page se publie
+   `<adresse-de-ta-page>`, dans `PROMPT.md` et `README.md`, et son slug à la place de
+   `<slug-de-ta-page>`, dans `README.md`. Une republication sur la même adresse garde ces
+   déclarations ; un nouvel artifact doit les refaire. Selon la session, l'outil est `Artifact`,
+   intégré à Claude, ou le serveur MCP `claude-artifacts` : avec ce dernier, la page se publie
    d'abord, et sa base se déclare ensuite (`declare_capabilities`). Puis commiter et pousser sur
    `main` : le passage clone le dépôt depuis GitHub, et ne voit rien de ce qui n'y est pas.
 3. **L'environnement.** En créer un dédié : ses dépôts, son accès réseau, et un secret réseau par

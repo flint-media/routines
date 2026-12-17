@@ -37,15 +37,17 @@ claude.ai).
 
 ## La page, c'est toi
 
-Tu publies la page avec ton outil d'artifact : `page.html` et sa base, comme le dit l'étape 2 de
-« Mettre en place ». Deux formes existent selon ta session :
+Tu publies la page avec ton outil d'artifact, comme le dit l'étape 2 de « Mettre en place » :
+`page.html`, publié tel quel, et sa base, déclarée avec ses trois collections (`routines`, `runs`,
+`kept`), chacune lue et écrite au seul niveau `admin`. Le nom de l'outil et sa façon de faire
+changent selon la session, et ni la surface ni la version de Claude Code ne disent lesquels tu as ;
+cherche-le par `ToolSearch` et suis sa propre description. Aujourd'hui, c'est l'outil intégré
+`Artifact`, qui publie et déclare d'un coup, ou le serveur MCP `claude-artifacts`, où l'on publie
+d'abord la page, puis on déclare sa base.
 
-- **l'outil intégré** `Artifact` (ou `ToolSearch` avec `select:Artifact` s'il n'est que nommé),
-  qui publie la page et déclare sa base ;
-- **le serveur MCP d'artifacts** (des outils `publish_files`, `declare_capabilities`, `db_list`…) :
-  publie d'abord `page.html` comme `index.html`, puis déclare sa base par `declare_capabilities`
-  (une règle `admin` en lecture et en écriture pour `routines`, `runs` et `kept`), et vérifie-la
-  par un `db_list` sur `routines`, qui doit répondre vide.
-
-Donne ensuite son adresse à la personne, pour qu'elle la mette en favori. Si ta session n'a aucun
-outil d'artifact, dis-le-lui et arrête-toi à cette étape.
+Vérifie ensuite que la base répond : une lecture de `routines` doit revenir vide. Note les deux noms
+de la page : son adresse, à la place de `<adresse-de-ta-page>`, et son slug, un identifiant que
+donne l'outil et qui ne se tire pas de l'adresse, à la place de `<slug-de-ta-page>` ; selon leur
+outil, les routines auront besoin de l'un ou de l'autre. Donne enfin l'adresse à la personne, pour
+qu'elle la mette en favori. Si ta session n'a aucun outil d'artifact, dis-le-lui et arrête-toi à
+cette étape.
